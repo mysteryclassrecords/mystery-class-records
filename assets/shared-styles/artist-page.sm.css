@@ -57,7 +57,7 @@
 
     @keyframes track-breathe {
         0%, 100% { transform: translateY(1px) scale(1); }
-        50%      { transform: translateY(1px) scale(1.09); }
+        50%      { transform: translateY(1px) scale(1.045); }
     }
 
     .mcr-player.is-playing .mcr-player__track {
