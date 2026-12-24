@@ -1,0 +1,111 @@
+# Mystery Class Records
+
+These instructions apply throughout the repository.
+
+## Project overview and purpose
+
+Mystery Class Records is a record label website. Visitors can discover artists,
+listen to music, watch videos, browse merchandise, and access release downloads
+and press materials.
+
+## Technology stack
+
+- Static HTML, CSS, and vanilla JavaScript run directly in the browser.
+- Pages load Adobe Fonts through Typekit. Store integrations use the Shopify
+  Buy Button SDK. Media integrations include YouTube and Bandcamp.
+- The repository contains no package manifest, bundler, or server application.
+
+## Repository structure
+
+- `index.html` and `home.*.css` define the homepage.
+- `about/`, `roster/`, and `store/` contain section landing pages and local CSS.
+- Artist pages live in top-level directories such as `powdr/` and `cryhard/`.
+  Garden Ants lives under `roster/garden-ants/`. Check the roster for actual URLs.
+- `store/<product>/index.html` contains individual product pages, including
+  separate pages for some release formats.
+- `dl/` contains release download pages. `epk/powdr/` contains the press kit.
+- `assets/shared-styles/` holds global, header, footer, artist, product,
+  download, and press kit styles. `assets/scripts/` holds browser scripts.
+- `assets/images/` and `assets/videos/` hold local media. Consult
+  `assets/images/artists/naming-conventions.txt` for artist photo categories.
+
+## Development and build commands
+
+Edit the source files directly. There is no tracked install or build step.
+For an optional local preview with Python 3, run this from the repository root.
+
+```sh
+python -m http.server 8000 --bind 127.0.0.1
+```
+
+Open `http://127.0.0.1:8000/` and navigate to the affected pages. Stop the
+server with Ctrl+C. Serving from the root preserves directory URL behavior.
+
+## Coding standards and conventions
+
+- Prioritize clean, readable, maintainable code. Keep solutions simple, reuse
+  existing components and functions, and avoid unnecessary dependencies.
+- Limit edits to the requested scope. Preserve existing functionality unless
+  explicitly instructed otherwise. Avoid unrelated formatting changes.
+- Follow the closest comparable page and match local indentation. HTML and CSS
+  commonly use two spaces, section comments, and lowercase hyphenated classes.
+  Preserve existing component selectors such as `.mcr-player__audio`.
+- Follow the existing PascalCase script filenames and camelCase JavaScript
+  identifiers. Match the surrounding script's initialization pattern.
+- Keep this file updated when significant architectural changes are made.
+  Summarize changes and validation concisely, including potential issues and
+  any checks you could not run.
+
+## UI and styling guidelines
+
+- Maintain consistent styling across the site. Start with the shared reset
+  and body colors in `global.css` (background `#0B1215`, text `#F3F4F6`).
+  Match existing typography using Ringold Sans, Articulat CF, and Coolvetica.
+  See `assets/notes/fonts.txt` for weights and styles.
+- Preserve stylesheet order. Shared styles precede page styles. Where split,
+  load `.base.css`, then `.md.css` (up to 1280px), then `.sm.css` (up to 768px).
+  About and press kit styles use inline media queries within their CSS files.
+  Download pages use 900px and 480px breakpoints.
+- Ensure responsive desktop and mobile layouts. Preserve the header spacer,
+  rainbow strip, mobile menu behavior, image alt text, and button labels.
+
+## Testing and validation
+
+Run checks appropriate to each change. There is no tracked automated test
+suite or lint configuration.
+
+- Review `git status --short` and `git diff`. Run `git diff --check` for tracked
+  edits and inspect new files separately.
+- With Node.js available, syntax-check changed standalone scripts using
+  `node --check assets/scripts/Carousel.js` with the relevant file path.
+- Preview changed pages on desktop and mobile, including widths around the
+  affected breakpoints. Check for overflow, broken navigation, missing assets,
+  console errors, and failed network requests. Compare against the baseline.
+- For shared changes, test representative consumers at different URL depths.
+  Exercise affected interactions such as the mobile menu, carousel, audio,
+  video embeds, product zoom, and Shopify product and cart controls.
+
+## Deployment workflow
+
+**Never commit, push, or deploy without the user's explicit permission for
+that action.**
+
+The root `CNAME` specifies `mysteryclassrecords.com`. Preserve it and the
+static directory structure. No tracked deployment script or CI workflow
+establishes the hosting provider, publishing branch, or deployment trigger.
+Verify those settings before any authorized release.
+
+## Important architectural decisions
+
+- Each directory's `index.html` defines its page. Headers, footers, and
+  merchandise listings repeat across documents. For site-wide requests,
+  locate all affected copies. Keep page-specific changes local.
+- Relative paths depend on page depth. Check links, asset paths, filename
+  case, and existing stylesheet query strings when adapting another page.
+- Scripts depend on specific markup. For example, `MobileHeaderExpand.js`
+  expects the header, hamburger button, navigation, and spacer.
+  `YoutubeEmbed.js` reads `data-youtube-url` from embed elements. Keep markup
+  and script selectors in sync.
+- Product pages include inline Shopify configuration. Keep each product ID
+  associated with the intended release and format, and match the component
+  container ID to the script's DOM lookup.
