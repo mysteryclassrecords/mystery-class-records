@@ -31,6 +31,7 @@
 }
 
 .artist-location {
+  text-transform: uppercase;
   Font-family: "coolvetica", sans-serif;
   font-size: 32px;
   font-style: italic;
@@ -171,6 +172,7 @@
 }
 
 .video-heading {
+  text-transform: uppercase;
   font-family: "ringold-sans", sans-serif;
   font-size: 128px;
   font-weight: 400;

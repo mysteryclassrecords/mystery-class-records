@@ -40,6 +40,7 @@
 }
 
 .hero-title {
+  text-transform: uppercase;
   font-family: "ringold-sans", sans-serif;
   font-size: 100px;
   font-weight: 400;
@@ -50,6 +51,7 @@
 }
 
 .hero-detail {
+  text-transform: uppercase;
   font-family: "articulat-cf", sans-serif;
   font-size: 30px;
   font-weight: 500;
@@ -155,6 +157,7 @@
 }
 
 .release-heading {
+  text-transform: uppercase;
   margin: 0px;
   font-family: "articulat-cf", sans-serif;
   font-weight: 500;
@@ -228,6 +231,7 @@
 }
 
 .pre-order-button {
+  text-transform: uppercase;
   width: 254px;
   height: 84px;
   background-color: #F3F4F6;

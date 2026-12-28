@@ -106,6 +106,13 @@ Verify those settings before any authorized release.
 - Each directory's `index.html` defines its page. Headers, footers, and
   merchandise listings repeat across documents. For site-wide requests,
   locate all affected copies. Keep page-specific changes local.
+- Keep public page titles, descriptions, canonicals, Open Graph tags and
+  JSON-LD in sync with the page. Match each product offer to the displayed
+  price and format. Use CSS for visual capitalization.
+- Update the root `sitemap.xml` when adding, moving or removing public pages.
+  Keep download links, the powdr press kit and construction pages marked
+  `noindex` and out of the sitemap. Allow crawling in `robots.txt` so search
+  engines can read those directives.
 - Use root-relative paths for internal navigation and shared assets. Keep
   page-local stylesheets relative to their document. Serve previews from
   the repository root and preserve filename case and query strings.
