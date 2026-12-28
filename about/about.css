@@ -12,7 +12,7 @@
   font-size: 128px;
   font-weight: 400;
   color: #F3F4F6;
-  margin: 0 0 40px 0;
+  margin: 0 7vw 40px;
   padding: 0;
   text-align: left;
 }
@@ -65,11 +65,8 @@
 
 /* Laptop Media Query */
 @media (max-width: 1280px) {
-  .about-section {
-    padding: 60px 6vw;
-  }
-
   .about-heading {
+    margin-inline: 6vw;
     font-size: 100px;
     margin-bottom: 40px;
   }
@@ -89,10 +86,11 @@
 /* Mobile Media Query */
 @media (max-width: 768px) {
   .about-section {
-    padding: 60px clamp(1px, 13vw, 45px);
+    padding: 50px clamp(1px, 13vw, 45px) 60px;
   }
 
   .about-heading {
+    margin-inline: 0;
     font-size: 42px;
     margin-bottom: clamp(1px, 9vw, 40px);
     text-align: center;
