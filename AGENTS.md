@@ -19,8 +19,7 @@ and press materials.
 
 - `index.html` and `home.*.css` define the homepage.
 - `about/`, `roster/`, and `store/` contain section landing pages and local CSS.
-- Artist pages live in top-level directories such as `powdr/` and `cryhard/`.
-  Garden Ants lives under `roster/garden-ants/`. Check the roster for actual URLs.
+- Artist pages live under `roster/<artist>/`, for example `roster/powdr/`.
 - `store/<product>/index.html` contains individual product pages, including
   separate pages for some release formats.
 - `dl/` contains release download pages. `epk/powdr/` contains the press kit.
