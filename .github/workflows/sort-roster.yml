@@ -1,0 +1,177 @@
+name: Sort roster
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 7 1 * *'
+      timezone: America/Chicago
+
+permissions:
+  contents: read
+
+jobs:
+  sort:
+    if: github.ref == 'refs/heads/main' && github.event.repository.default_branch == 'main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: roster
+      deployment: false
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Sort artists by monthly listeners
+        env:
+          STREAMCLOUT_API_KEY: ${{ secrets.STREAMCLOUT_API_KEY }}
+          TZ: America/Chicago
+        run: python3 tools/SortRoster/SortRoster.py
+
+      - name: Show listener report
+        run: cat tools/SortRoster/Report.md >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Validate the updated site
+        run: python3 tools/ValidateSEO/ValidateSEO.py --no-color
+
+      - name: Save roster and report for download
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: sorted-roster
+          if-no-files-found: error
+          path: |
+            roster/index.html
+            tools/SortRoster/Report.md
+
+  monthly-update:
+    needs: sort
+    if: github.event_name == 'schedule' && github.repository == 'mysteryclassrecords/mystery-class-records'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      merged-sha: ${{ steps.merge.outputs.sha }}
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: sorted-roster
+
+      - name: Commit the validated roster and report
+        id: commit
+        run: |
+          git add -- roster/index.html tools/SortRoster/Report.md
+          if git diff --cached --quiet; then
+            echo "Roster and report are unchanged." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          git diff --cached --check
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          branch="automation/sort-roster-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          git switch -c "$branch"
+          git commit -m "Refresh monthly roster rankings and listener report" -- roster/index.html tools/SortRoster/Report.md
+          git push origin "$branch"
+          echo "branch=$branch" >> "$GITHUB_OUTPUT"
+          echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+          echo "[Compare the committed update]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/compare/main...$branch)" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Open and merge only the validated pull request
+        id: merge
+        if: steps.commit.outputs.sha != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BRANCH: ${{ steps.commit.outputs.branch }}
+          HEAD_SHA: ${{ steps.commit.outputs.sha }}
+        run: |
+          repo="repos/$GITHUB_REPOSITORY"
+          pr=$(gh pr create --base main --head "$BRANCH" \
+            --title "Refresh monthly roster rankings and listener report" \
+            --body "SEO validation passed. [View listener report]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID).")
+          echo "$pr" >> "$GITHUB_STEP_SUMMARY"
+          if [[ $(gh api "$repo/git/ref/heads/main" --jq .object.sha) != "$GITHUB_SHA" ]]; then
+            echo "::error::main changed during validation. Review $pr before merging."
+            exit 1
+          fi
+          merged=$(gh api --method PUT "$repo/pulls/${pr##*/}/merge" \
+            -f sha="$HEAD_SHA" -f merge_method=squash --jq 'select(.merged) | .sha')
+          test -n "$merged"
+          echo "sha=$merged" >> "$GITHUB_OUTPUT"
+          echo "Merged as $merged." >> "$GITHUB_STEP_SUMMARY"
+
+  publish:
+    needs: monthly-update
+    if: needs.monthly-update.outputs.merged-sha != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      actions: read
+      contents: read
+      pages: write
+    env:
+      MERGED_SHA: ${{ needs.monthly-update.outputs.merged-sha }}
+    steps:
+      - name: Build and publish the merged main branch with GitHub Pages
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          repo="repos/$GITHUB_REPOSITORY"
+          if [[ $(gh api "$repo/git/ref/heads/main" --jq .object.sha) != "$MERGED_SHA" ]]; then
+            echo "::error::A newer commit is on main. Check its Pages deployment."
+            exit 1
+          fi
+          # A merge made with GITHUB_TOKEN does not start branch-based Pages builds.
+          # Ignore any failed build from an earlier attempt of this job.
+          pages_run() {
+            gh api "$repo/actions/runs?head_sha=$MERGED_SHA" --jq '
+              [.workflow_runs[] | select(.path == "dynamic/pages/pages-build-deployment")]
+              | max_by(.id) | select(.) | [.id, (.conclusion // "pending")] | @tsv'
+          }
+          previous=$(pages_run)
+          read -r old_id status <<< "$previous"
+          if [[ "$status" != success && "$status" != pending ]]; then
+            gh api --method POST "$repo/pages/builds"
+          else
+            old_id=""
+          fi
+          for attempt in {1..60}; do
+            latest=$(pages_run)
+            read -r run status <<< "$latest"
+            if [[ -n "$run" && "$run" != "$old_id" && "$status" != pending ]]; then
+              url="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$run"
+              echo "[Pages deployment]($url) finished with $status." >> "$GITHUB_STEP_SUMMARY"
+              if [[ "$status" == success ]]; then exit 0; fi
+              echo "::error::Pages deployment failed. See $url"
+              exit 1
+            fi
+            sleep 10
+          done
+          echo "::error::Timed out waiting for Pages to publish $MERGED_SHA."
+          exit 1
+
+      - name: Verify the published artist cards
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/contents/roster/index.html?ref=$MERGED_SHA" \
+            -H "Accept: application/vnd.github.raw+json" > expected.html
+          # Cloudflare adds a script outside the roster section.
+          section() { sed -n '/<main class="roster-section">/,/<\/main>/p' "$1" | tr -d '\r'; }
+          section expected.html > expected-roster
+          grep -q 'class="artist-link"' expected-roster
+          url="https://mysteryclassrecords.com/roster/"
+          for attempt in {1..24}; do
+            if curl --fail --silent --show-error --max-time 15 \
+              --user-agent "MysteryClassRecords/1.0 (+$url)" \
+              "${url}?revision=$MERGED_SHA&attempt=$attempt" -o live.html &&
+              section live.html | cmp -s expected-roster -; then
+              echo "[Live roster]($url) matches the merged artist cards." >> "$GITHUB_STEP_SUMMARY"
+              exit 0
+            fi
+            sleep 10
+          done
+          echo "::error::Pages finished but the public roster does not match $MERGED_SHA."
+          exit 1

@@ -36,6 +36,14 @@ and press materials.
 Edit the source files directly. There is no tracked install or build step.
 
 For optional image preparation, see [PrepareImage](tools/PrepareImage/README.md).
+To sort roster cards by Spotify monthly listeners and refresh
+`tools/SortRoster/Report.md`, see [SortRoster](tools/SortRoster/README.md).
+Before editing the roster grid, review [the card markup and conflict guidance](tools/SortRoster/README.md#editing-the-roster-html).
+The workflow uses the `roster` environment secret `STREAMCLOUT_API_KEY`.
+Manual runs are previews. Scheduled runs on the first of each month
+commit the changed roster HTML and report on a separate branch, open
+and squash-merge a PR under the existing rules, request a Pages build
+and check the live roster against the merged revision.
 The site has no Python dependency.
 
 For an optional local preview with Python 3, run this from the repository root.
@@ -101,9 +109,11 @@ Run checks appropriate to each change.
 that action.**
 
 The root `CNAME` specifies `mysteryclassrecords.com`. Preserve it and the
-static directory structure. No tracked deployment script or CI workflow
-establishes the hosting provider, publishing branch, or deployment trigger.
-Verify those settings before any authorized release.
+static directory structure. GitHub Pages builds the site from the root of
+`main`. The scheduled [roster workflow](.github/workflows/sort-roster.yml)
+explicitly requests the build after its bot merge. Keep its live HTML
+check in sync with the roster markup. Verify Pages settings before any
+separately authorized release.
 
 ## Important architectural decisions
 
