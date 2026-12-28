@@ -75,7 +75,7 @@
   /* background-image: url("/assets/images/products/mcr-020/background.webp"); */
   background-repeat: no-repeat;
   background-position: center;
-  background-size: 100% 100%;
+  background-size: cover;
 }
 
 .featured-release::after {
