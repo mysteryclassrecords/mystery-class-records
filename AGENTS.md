@@ -20,8 +20,11 @@ and press materials.
 - `index.html` and `home.*.css` define the homepage.
 - `about/`, `roster/`, and `store/` contain section landing pages and local CSS.
 - Artist pages live under `roster/<artist>/`, for example `roster/powdr/`.
-- `store/<product>/index.html` contains individual product pages, including
-  separate pages for some release formats.
+- `store/<artist>/<product>/index.html` contains individual product pages.
+  Use lowercase, hyphenated names and include the format for releases, such as
+  `store/garden-ants/workhorse-vinyl/`. Use `mystery-class-records/` for label
+  items and `accessories/` for unbranded gear. Match the canonical URL to the
+  public directory URL, including the trailing slash.
 - `dl/` contains release download pages. `epk/powdr/` contains the press kit.
 - `assets/shared-styles/` holds global, header, footer, artist, product,
   download, and press kit styles. `assets/scripts/` holds browser scripts.
@@ -106,9 +109,12 @@ Verify those settings before any authorized release.
 - Use root-relative paths for internal navigation and shared assets. Keep
   page-local stylesheets relative to their document. Serve previews from
   the repository root and preserve filename case and query strings.
+- Group product images in `assets/images/products/<artist>/<release-or-item>/`.
+  Keep all formats together. Use descriptive filenames with the artist, item,
+  and applicable format before suffixes such as `-full` and `-hover`.
 - Save one WebP thumbnail beside each artist or product photo. Append
-  `-thumbnail` to its stem (e.g. `mcr-025-hover-thumbnail.webp`). Keep the
-  long edge at most 800px without upscaling. Use thumbnails for all roster
+  `-thumbnail` to its stem (e.g. `garden-ants-workhorse-vinyl-hover-thumbnail.webp`).
+  Keep the long edge at most 800px without upscaling. Use thumbnails for all roster
   and merchandise cards, including hover images. Use full-size files elsewhere.
   For full-size photos, aim for up to 1920px for artists, 1600px for products
   and cover art, 1200px for hover photos, and 2560px for backgrounds.

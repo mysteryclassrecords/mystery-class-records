@@ -26,5 +26,6 @@ photos, also run `python -m pip install pillow-heif`.
 3. Open the `output/` folder beside the script and move the files into the
    appropriate website asset folder. Git ignores the output folder.
 
-For example, choosing option 2 for `mcr-026.jpg` creates `mcr-026.webp` for
-the product page and `mcr-026-thumbnail.webp` for merchandise grids.
+For example, choosing option 2 for `garden-ants-workhorse-vinyl.jpg` creates
+`garden-ants-workhorse-vinyl.webp` for the product page and
+`garden-ants-workhorse-vinyl-thumbnail.webp` for merchandise grids.
