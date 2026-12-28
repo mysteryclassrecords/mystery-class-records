@@ -103,6 +103,10 @@ Verify those settings before any authorized release.
 - Use root-relative paths for internal navigation and shared assets. Keep
   page-local stylesheets relative to their document. Serve previews from
   the repository root and preserve filename case and query strings.
+- Use smaller WebP copies in `assets/images/grid/` for large roster and
+  merchandise images. Keep originals for artist pages and product zoom.
+  Prioritize the first two roster photos and lazy-load the remaining cards.
+  Keep merchandise hover images at low priority.
 - Scripts depend on specific markup. For example, `MobileHeaderExpand.js`
   expects the header, hamburger button, navigation, and spacer.
   `YoutubeEmbed.js` reads `data-youtube-url` from embed elements. Keep markup
