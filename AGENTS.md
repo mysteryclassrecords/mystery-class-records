@@ -100,8 +100,9 @@ Verify those settings before any authorized release.
 - Each directory's `index.html` defines its page. Headers, footers, and
   merchandise listings repeat across documents. For site-wide requests,
   locate all affected copies. Keep page-specific changes local.
-- Relative paths depend on page depth. Check links, asset paths, filename
-  case, and existing stylesheet query strings when adapting another page.
+- Use root-relative paths for internal navigation and shared assets. Keep
+  page-local stylesheets relative to their document. Serve previews from
+  the repository root and preserve filename case and query strings.
 - Scripts depend on specific markup. For example, `MobileHeaderExpand.js`
   expects the header, hamburger button, navigation, and spacer.
   `YoutubeEmbed.js` reads `data-youtube-url` from embed elements. Keep markup
