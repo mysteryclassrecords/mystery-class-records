@@ -77,9 +77,13 @@ server with Ctrl+C. Serving from the root preserves directory URL behavior.
 
 ## Testing and validation
 
-Run checks appropriate to each change. There is no tracked automated test
-suite or lint configuration.
+Run checks appropriate to each change.
 
+- After page, asset, navigation, catalog or indexing changes, run
+  `python tools/ValidateSEO/ValidateSEO.py` from the repository root. If a
+  sitemap update is needed, run GenerateSitemap first. Review the findings,
+  fix issues introduced by the change and report outstanding issues.
+  See [ValidateSEO](tools/ValidateSEO/README.md) for options and limitations.
 - Review `git status --short` and `git diff`. Run `git diff --check` for tracked
   edits and inspect new files separately.
 - With Node.js available, syntax-check changed standalone scripts using
