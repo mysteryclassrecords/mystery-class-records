@@ -32,6 +32,10 @@ and press materials.
 ## Development and build commands
 
 Edit the source files directly. There is no tracked install or build step.
+
+For optional image preparation, see [PrepareImage](tools/PrepareImage/README.md).
+The site has no Python dependency.
+
 For an optional local preview with Python 3, run this from the repository root.
 
 ```sh
@@ -103,8 +107,12 @@ Verify those settings before any authorized release.
 - Use root-relative paths for internal navigation and shared assets. Keep
   page-local stylesheets relative to their document. Serve previews from
   the repository root and preserve filename case and query strings.
-- Use smaller WebP copies in `assets/images/grid/` for large roster and
-  merchandise images. Keep originals for artist pages and product zoom.
+- Save one WebP thumbnail beside each artist or product photo. Append
+  `-thumbnail` to its stem (e.g. `mcr-025-hover-thumbnail.webp`). Keep the
+  long edge at most 800px without upscaling. Use thumbnails for all roster
+  and merchandise cards, including hover images. Use full-size files elsewhere.
+  For full-size photos, aim for up to 1920px for artists, 1600px for products
+  and cover art, 1200px for hover photos, and 2560px for backgrounds.
   Prioritize the first two roster photos and lazy-load the remaining cards.
   Keep merchandise hover images at low priority.
 - Scripts depend on specific markup. For example, `MobileHeaderExpand.js`
