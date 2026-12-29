@@ -71,6 +71,20 @@
     transition: font-size 0.3s ease;
 }
 
+.product-artist a {
+    color: inherit;
+    text-decoration: underline;
+    text-decoration-color: rgba(11, 18, 21, 0.5);
+    text-decoration-thickness: 0.055em;
+    text-underline-offset: 0.14em;
+    outline-offset: 3px;
+}
+
+.product-artist a:hover,
+.product-artist a:focus-visible {
+    text-decoration-color: currentColor;
+}
+
 .vertical-whitespace {
     display: block;
     height: 9px;
