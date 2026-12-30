@@ -13,7 +13,8 @@ and press materials.
 - Static HTML, CSS, and vanilla JavaScript run directly in the browser.
 - Pages load Adobe Fonts through Typekit. Store integrations use the Shopify
   Buy Button SDK. Media integrations include YouTube and Bandcamp.
-- The repository contains no package manifest, bundler, or server application.
+- GitHub Pages serves the static site. A separate Cloudflare Worker handles
+  artist submissions at `/api/submissions`.
 
 ## Repository structure
 
@@ -30,10 +31,14 @@ and press materials.
   download, and press kit styles. `assets/scripts/` holds browser scripts.
 - `assets/images/` and `assets/videos/` hold local media. Consult
   `assets/images/artists/naming-conventions.txt` for artist photo categories.
+- [ArtistSubmissions](tools/ArtistSubmissions/README.md) covers Worker setup,
+  testing, and recovery of submissions from Cloudflare D1.
 
 ## Development and build commands
 
-Edit the source files directly. There is no tracked install or build step.
+Edit the source files directly. The static site has no install or build step.
+The Python preview server serves the form only. Test its endpoint separately
+with `node --experimental-sqlite --test tools/ArtistSubmissions/Worker.test.mjs`.
 
 Local stylesheet links use the first 12 characters of each CSS Git blob ID
 as `?v=`. On a fresh clone, copy `tools/VersionCSS/pre-commit` to
@@ -160,11 +165,11 @@ separately authorized release.
   strip and spacer share the expanded height in `header.css`.
   `YoutubeEmbed.js` reads `data-youtube-url` from embed elements. Keep markup
   and script selectors in sync.
-- The Contact form posts to ShipMyForm. Keep the `_gotcha` spam field hidden.
-  `ArtistSubmission.js` checks for JSON confirmation and keeps the artist's
-  entries on failure. With JavaScript disabled, the form uses a normal POST.
-  The first submission from the live site triggers a one-time activation
-  email to the submissions inbox. See [instant endpoints](https://shipmyform.com/docs/instant).
+- The Contact form posts to the Worker. Keep field names and limits in sync
+  with `Worker.mjs`. It saves entries before sending email and allows two per
+  public IP in a rolling 12 hours. Keep the destination in the Worker secret
+  `SUBMISSIONS_INBOX`. Support JSON confirmation for `ArtistSubmission.js`
+  and a normal POST with a redirect for browsers without JavaScript.
 - Product pages include inline Shopify configuration. Keep each product ID
   associated with the intended release and format, and match the component
   container ID to the script's DOM lookup.

@@ -55,7 +55,7 @@
       <div class="contact-content">
         <section class="submission-confirmation">
           <h2>Thanks for the music!</h2>
-          <p>Your submission is on its way to us.</p>
+          <p>We’ve received your submission.</p>
           <a href="/contact/">Send another submission</a>
         </section>
 
@@ -65,12 +65,7 @@
           <p>Entering a contest? Include the contest name in your message.</p>
         </div>
 
-        <form class="submission-form" aria-labelledby="submissions-heading" action="https://shipmyform.com/to/submissions@mysteryclassrecords.com" method="post">
-          <input type="hidden" name="_subject" value="Artist submission | Mystery Class Records">
-          <input type="hidden" name="_redirect" value="https://mysteryclassrecords.com/contact/#thanks">
-          <!-- ShipMyForm treats a filled honeypot as spam. -->
-          <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" hidden>
-
+        <form class="submission-form" aria-labelledby="submissions-heading" action="/api/submissions" method="post">
           <label>
             Artist or band name
             <input type="text" name="artist" autocomplete="organization" maxlength="120" required>
@@ -92,7 +87,10 @@
             <textarea name="message" rows="4" maxlength="3000" required></textarea>
           </label>
           <button type="submit">Send music</button>
-          <p class="submission-error" role="alert" hidden>
+          <p class="submission-error" role="alert" hidden data-limit>
+            This network has reached the limit of two submissions in 12 hours. Please try again later.
+          </p>
+          <p class="submission-error" role="alert" hidden data-failure>
             We couldn’t confirm your submission. Try again or email
             <a href="mailto:submissions@mysteryclassrecords.com">submissions@mysteryclassrecords.com</a>.
           </p>
@@ -152,7 +150,7 @@
     <!-- Scripts -->
     <script src="/assets/scripts/CartToggleSticky.js" async></script>
     <script src="/assets/scripts/MobileHeaderExpand.js"></script>
-    <script src="/assets/scripts/ArtistSubmission.js"></script>
+    <script src="/assets/scripts/ArtistSubmission.js?v=0bebdcf3ce9c"></script>
 
   </body>
 </html>
