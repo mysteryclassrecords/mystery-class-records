@@ -35,6 +35,14 @@ and press materials.
 
 Edit the source files directly. There is no tracked install or build step.
 
+Local stylesheet links use the first 12 characters of each CSS Git blob ID
+as `?v=`. On a fresh clone, copy `tools/VersionCSS/pre-commit` to
+`.git/hooks/pre-commit` (make it executable on Unix, or integrate it with
+an existing hook). The hook needs Python 3 as `python`. It refreshes the
+links from staged CSS and includes the matching HTML changes in the commit.
+For a manual refresh, stage the CSS first, run
+`python tools/VersionCSS/VersionCSS.py`, then review and stage the HTML.
+
 For optional image preparation, see [PrepareImage](tools/PrepareImage/README.md).
 To sort roster cards by Spotify monthly listeners and refresh
 `tools/SortRoster/Report.md`, see [SortRoster](tools/SortRoster/README.md).

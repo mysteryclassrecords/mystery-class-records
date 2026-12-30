@@ -1,0 +1,4 @@
+#!/bin/sh
+if test -f tools/VersionCSS/VersionCSS.py; then
+  exec python tools/VersionCSS/VersionCSS.py --staged
+fi
