@@ -18,7 +18,7 @@ and press materials.
 ## Repository structure
 
 - `index.html` and `home.*.css` define the homepage.
-- `about/`, `roster/`, and `store/` contain section landing pages and local CSS.
+- `about/`, `contact/`, `roster/`, and `store/` contain section landing pages and local CSS.
 - Artist pages live under `roster/<artist>/`, for example `roster/powdr/`.
 - `store/<artist>/<product>/index.html` contains individual product pages.
   Use lowercase, hyphenated names and include the format for releases, such as
@@ -86,7 +86,7 @@ server with Ctrl+C. Serving from the root preserves directory URL behavior.
   See `assets/notes/fonts.txt` for weights and styles.
 - Preserve stylesheet order. Shared styles precede page styles. Where split,
   load `.base.css`, then `.md.css` (up to 1280px), then `.sm.css` (up to 768px).
-  About and press kit styles use inline media queries within their CSS files.
+  About, Contact, and press kit styles use media queries within their CSS files.
   Download pages use 900px and 480px breakpoints.
 - Ensure responsive desktop and mobile layouts. Preserve the header spacer,
   rainbow strip, mobile menu behavior, image alt text, and button labels.
@@ -155,9 +155,14 @@ separately authorized release.
   Prioritize the first two roster photos and lazy-load the remaining cards.
   Keep merchandise hover images at low priority.
 - Scripts depend on specific markup. For example, `MobileHeaderExpand.js`
-  expects the header, hamburger button, navigation, and spacer.
+  toggles the header's `data-expanded` and button's `aria-expanded` together.
+  Keep the button before the links for keyboard navigation. The header, rainbow
+  strip and spacer share the expanded height in `header.css`.
   `YoutubeEmbed.js` reads `data-youtube-url` from embed elements. Keep markup
   and script selectors in sync.
+- The Contact form posts to FormSubmit for email delivery. Keep reCAPTCHA
+  enabled and the `_honey` field hidden. On first use or after a recipient
+  change, confirm the activation email in the submissions inbox.
 - Product pages include inline Shopify configuration. Keep each product ID
   associated with the intended release and format, and match the component
   container ID to the script's DOM lookup.

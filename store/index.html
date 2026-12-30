@@ -21,7 +21,7 @@
     <!-- Fonts and Stylesheets -->
     <link rel="stylesheet" href="https://use.typekit.net/chq5wda.css"> <!-- Adobe Fonts Embed Code -->
     <link rel="stylesheet" href="/assets/shared-styles/global.css?v=0575620e6245">
-    <link rel="stylesheet" href="/assets/shared-styles/header.css?v=15600a48fe61">
+    <link rel="stylesheet" href="/assets/shared-styles/header.css?v=b26076cbe6e8">
     <link rel="stylesheet" href="/assets/shared-styles/footer.css?v=c5c14e7cf7f0">
     <link rel="stylesheet" href="store.base.css?v=b2fd357b5530">
     <link rel="stylesheet" href="store.md.css?v=48c46ac5445b">
@@ -36,19 +36,20 @@
           <img src="/assets/images/header/header-logo.svg" alt="Mystery Class Records Logo">
         </a>
       </div>
-      <nav class="nav">
+      <div class="hamburger-icon">
+        <button aria-label="Toggle Menu" aria-expanded="false" aria-controls="main-nav">
+          <img src="/assets/images/header/hamburger-icon.svg" alt="">
+        </button>
+      </div>
+      <nav class="nav" id="main-nav">
         <a href="/store/">Store</a>
         <a href="/roster/">Roster</a>
         <a href="/about/">About</a>
+        <a href="/contact/">Contact</a>
         <!-- <div class="cart-container">
           <div id="cart-button"></div>
         </div> -->
       </nav>
-      <div class="hamburger-icon">
-        <button aria-label="Toggle Menu">
-          <img src="/assets/images/header/hamburger-icon.svg" alt="">
-        </button>
-      </div>
     </header>
     <div class="rainbow-strip"></div>
     <div class="header-spacer"></div>
