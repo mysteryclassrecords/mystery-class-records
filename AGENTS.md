@@ -40,12 +40,12 @@ Edit the source files directly. The static site has no install or build step.
 The Python preview server serves the form only. Test its endpoint separately
 with `node --experimental-sqlite --test tools/ArtistSubmissions/Worker.test.mjs`.
 
-Local stylesheet links use the first 12 characters of each CSS Git blob ID
-as `?v=`. On a fresh clone, copy `tools/VersionCSS/pre-commit` to
+Local stylesheet and script URLs use the first 12 characters of each file's
+Git blob ID as `?v=`. On a fresh clone, copy `tools/VersionCSS/pre-commit` to
 `.git/hooks/pre-commit` (make it executable on Unix, or integrate it with
 an existing hook). The hook needs Python 3 as `python`. It refreshes the
-links from staged CSS and includes the matching HTML changes in the commit.
-For a manual refresh, stage the CSS first, run
+URLs from staged CSS and JavaScript and includes the matching HTML changes
+in the commit. For a manual refresh, stage the CSS and JavaScript first, run
 `python tools/VersionCSS/VersionCSS.py`, then review and stage the HTML.
 
 For optional image preparation, see [PrepareImage](tools/PrepareImage/README.md).
