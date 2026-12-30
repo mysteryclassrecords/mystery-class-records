@@ -69,8 +69,36 @@ GitHub Pages publishes the Contact page, styles, and browser scripts from
 For changes to `Worker.mjs` or `wrangler.jsonc`, run the tests below. When
 ready to release, run `npx.cmd wrangler@4.177.0 deploy` from this directory
 in PowerShell. The existing database and inbox secret stay in place.
-Only apply new migrations when changing the database schema. For new form
-fields, support the old and new forms in the Worker before publishing the page.
+
+For the change from two submissions per IP to separate email and IP limits,
+run these commands in order once the release is approved. Migration
+`0002_submission_email.sql` adds an index to speed up email lookups and
+leaves existing entries intact. Check that the migration succeeded before
+running the second command.
+
+```powershell
+npx.cmd wrangler@4.177.0 d1 migrations apply mcr-artist-submissions --remote
+npx.cmd wrangler@4.177.0 deploy
+```
+
+Publish the updated Contact page and browser script together through GitHub
+Pages. For future form fields, support the old and new forms in the Worker
+before publishing the page.
+
+## Submission limits
+
+- Allow two accepted submissions per email address and five per public IP
+  in any rolling 12 hours. Artists on shared Wi-Fi share the IP quota.
+- Block identical submissions for 24 hours across networks. Compare all
+  five trimmed fields, ignoring email capitalization and normalizing line
+  endings. Retrying a saved request with its original ID and contents returns
+  success without using another slot or sending another email.
+- A blocked request gets HTTP 429 with the longest applicable wait in the
+  `Retry-After` header. The form keeps the entries and rounds the countdown
+  up to whole minutes. Rejected requests do not extend any window.
+
+The scheduled job clears each IP hash after 12 hours and deletes saved
+entries after 30 days, including failed deliveries. It leaves Gmail copies alone.
 
 ## Find a missing submission
 
@@ -94,11 +122,6 @@ or Email Sending activity if the domain uses Email Sending. In Gmail, search
 all folders including spam for `in:anywhere "Artist Submission"`. The subject
 shows the artist and genre. The submission reference at the bottom of the
 email matches the first ten characters of the row ID.
-
-Each public IP gets two submissions in a rolling 12 hours. Shared networks
-can share a quota and changing IPs can bypass it. The scheduled job clears
-the IP hash after 12 hours and deletes saved entries after 30 days, including
-failed deliveries. It leaves Gmail copies alone.
 
 For submissions sent through the previous form, check Gmail for
 `in:anywhere ShipMyForm` and the routing activity for the submissions alias.

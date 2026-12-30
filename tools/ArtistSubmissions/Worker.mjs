@@ -1,4 +1,5 @@
 const windowSeconds = 12 * 60 * 60;
+const duplicateSeconds = 24 * 60 * 60;
 const maxAttempts = 5;
 const limits = { artist: 120, genre: 100, email: 254, music: 2048, message: 3000 };
 
@@ -21,6 +22,34 @@ function readSubmission(body) {
   if (!/^https?:\/\//i.test(fields.music) || !URL.canParse(fields.music)) return null;
   return fields;
 }
+
+// The second and fifth most recent entries determine when each quota opens.
+// If multiple rules apply, wait until the last one expires.
+const blocked = `
+  SELECT reason, expires - unixepoch() AS seconds FROM (
+    SELECT 'email' AS reason, (
+      SELECT created_at + ? FROM submissions WHERE email = ? COLLATE NOCASE
+      ORDER BY created_at DESC LIMIT 1 OFFSET 1
+    ) AS expires
+    UNION ALL
+    SELECT 'network', (
+      SELECT created_at + ? FROM submissions WHERE source = ?
+      ORDER BY created_at DESC LIMIT 1 OFFSET 4
+    )
+    UNION ALL
+    SELECT 'duplicate', (
+      SELECT created_at + ? FROM submissions WHERE email = ? COLLATE NOCASE
+      AND artist = ? AND genre = ? AND music = ? AND message = ?
+      ORDER BY created_at DESC LIMIT 1
+    )
+  ) WHERE expires > unixepoch() ORDER BY expires DESC LIMIT 1
+`;
+
+const explanations = {
+  email: "This email address has reached the limit of two submissions in 12 hours.",
+  network: "This network has reached the limit of five submissions in 12 hours.",
+  duplicate: "We’ve already received this submission. Identical submissions are limited to one every 24 hours.",
+};
 
 async function submit(request, env, ctx) {
   const url = new URL(request.url);
@@ -48,23 +77,35 @@ async function submit(request, env, ctx) {
   const requestId = body.get("requestId") || crypto.randomUUID();
   const id = await digest(JSON.stringify([requestId, fields]));
 
-  // Check the rolling limit and save in one write, including simultaneous requests.
+  const wantsJson = request.headers.get("Accept")?.includes("application/json");
+  const checks = [
+    windowSeconds, fields.email, windowSeconds, source,
+    duplicateSeconds, fields.email, fields.artist, fields.genre, fields.music, fields.message,
+  ];
+  // Keep the checks and insert atomic even for simultaneous submissions.
   const result = await env.DB.prepare(`
     INSERT INTO submissions (id, source, artist, genre, email, music, message)
     SELECT ?, ?, ?, ?, ?, ?, ?
-    WHERE (SELECT COUNT(*) FROM submissions WHERE source = ? AND created_at > unixepoch() - ?) < 2
+    WHERE NOT EXISTS (${blocked})
     ON CONFLICT(id) DO NOTHING
   `).bind(id, source, fields.artist, fields.genre, fields.email, fields.music, fields.message,
-    source, windowSeconds).run();
+    ...checks).run();
 
   if (!result.success) throw new Error("Submission storage failed");
   if (result.meta.changes === 1) {
     ctx.waitUntil(notify(env, id));
   } else if (!await env.DB.prepare("SELECT 1 FROM submissions WHERE id = ?").bind(id).first()) {
-    return new Response("Two submissions per network every 12 hours. Please try again later.", { status: 429 });
+    // The last second of the window may have elapsed since the insert.
+    const rule = await env.DB.prepare(blocked).bind(...checks).first();
+    const seconds = rule?.seconds ?? 1;
+    const message = explanations[rule?.reason] ?? "Please wait a moment.";
+    const options = { status: 429, headers: { "Retry-After": String(seconds) } };
+    if (wantsJson) return Response.json({ message }, options);
+    const retryAt = new Date(Date.now() + seconds * 1000).toUTCString();
+    return new Response(`${message} Try again at ${retryAt}.`, options);
   }
 
-  if (request.headers.get("Accept")?.includes("application/json")) {
+  if (wantsJson) {
     return Response.json({ ok: true });
   }
   return Response.redirect(new URL("/contact/#thanks", url), 303);

@@ -5,13 +5,45 @@ document.addEventListener("DOMContentLoaded", () => {
   const limit = form.querySelector("[data-limit]");
   const buttonLabel = button.textContent;
   let requestId;
+  let countdown;
+
+  function clearLimit() {
+    clearTimeout(countdown);
+    limit.hidden = true;
+  }
+
+  function showLimit(message, seconds) {
+    const retryAt = Date.now() + seconds * 1000;
+    function update() {
+      const remaining = retryAt - Date.now();
+      if (remaining <= 0) {
+        limit.textContent = "You can try submitting again now.";
+        return;
+      }
+      const totalMinutes = Math.ceil(remaining / 60000);
+      const hours = Math.floor(totalMinutes / 60);
+      const minutes = totalMinutes % 60;
+      const duration = [];
+      if (hours) duration.push(`${hours} hour${hours === 1 ? "" : "s"}`);
+      if (minutes) duration.push(`${minutes} minute${minutes === 1 ? "" : "s"}`);
+      limit.textContent = `${message} Try again in ${duration.join(" and ")}.`;
+      countdown = setTimeout(update, remaining % 60000 || 60000);
+    }
+
+    if (seconds > 0) update();
+    else limit.textContent = message;
+    limit.hidden = false;
+    limit.scrollIntoView({ block: "nearest" });
+  }
+
+  form.addEventListener("input", clearLimit);
 
   form.addEventListener("submit", async (event) => {
     event.preventDefault();
     if (button.disabled) return;
 
     failure.hidden = true;
-    limit.hidden = true;
+    clearLimit();
     button.disabled = true;
     button.textContent = "Sending…";
 
@@ -30,8 +62,9 @@ document.addEventListener("DOMContentLoaded", () => {
       });
 
       if (response.status === 429) {
-        limit.hidden = false;
-        limit.scrollIntoView({ block: "nearest" });
+        const result = await response.json().catch(() => null);
+        showLimit(result?.message || "Submission limit reached. Please try again later.",
+          Number(response.headers.get("Retry-After")));
         return;
       }
 

@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import { DatabaseSync } from "node:sqlite";
 import { test } from "node:test";
 import worker from "./Worker.mjs";
@@ -14,7 +14,12 @@ const sample = {
 function setup(t) {
   const db = new DatabaseSync(":memory:");
   t.after(() => db.close());
-  db.exec(readFileSync(new URL("./migrations/0001_submissions.sql", import.meta.url), "utf8"));
+  let now = 1800000000;
+  db.function("unixepoch", () => now);
+  const migrations = new URL("./migrations/", import.meta.url);
+  for (const name of readdirSync(migrations).sort()) {
+    if (name.endsWith(".sql")) db.exec(readFileSync(new URL(name, migrations), "utf8"));
+  }
   function prepare(sql, args = []) {
     const stmt = db.prepare(sql);
     return {
@@ -44,23 +49,93 @@ function setup(t) {
     await Promise.all(tasks);
     return response;
   }
-  return { db, env, post, sent, tick: () => worker.scheduled({}, env) };
+  return { db, env, post, sent, advance: seconds => now += seconds, tick: () => worker.scheduled({}, env) };
 }
 
-test("two per rolling 12 hours, including concurrent requests and retries", async t => {
-  const { db, post, sent, tick } = setup(t);
-  const first = { requestId: "retry" };
-  assert.deepEqual(await (await post(first)).json(), { ok: true });
-  const burst = await Promise.all([post(), post(), post()]);
-  assert.deepEqual(burst.map(r => r.status).sort(), [200, 429, 429]);
-  assert.equal((await post(first)).status, 200);
+const hour = 3600;
+const otherIP = { "CF-Connecting-IP": "192.0.2.2" };
+
+async function checkLimit(response, pattern, seconds) {
+  assert.equal(response.status, 429);
+  assert.equal(response.headers.get("Retry-After"), String(seconds));
+  assert.match((await response.json()).message, pattern);
+}
+
+test("email quota follows an artist across networks and expires one slot at a time", async t => {
+  const { db, post, advance, tick, sent } = setup(t);
+  assert.deepEqual(await (await post()).json(), { ok: true });
+  advance(hour);
+  assert.equal((await post({ message: "New song" })).status, 200);
+  const third = { email: " " + sample.email.toUpperCase() + " ", message: "Third song" };
+  await checkLimit(await post(third, otherIP), /email address/, 11 * hour);
+  advance(11 * hour - 1);
+  await checkLimit(await post(third), /email address/, 1);
   assert.equal(sent.length, 2);
-  assert.equal((await post({}, { "CF-Connecting-IP": "192.0.2.2" })).status, 200);
-  db.exec("UPDATE submissions SET created_at = unixepoch() - 43200 WHERE rowid = 1");
-  assert.equal((await post()).status, 200);
-  assert.equal((await post()).status, 429);
+  advance(1);
+  assert.equal((await post(third, otherIP)).status, 200);
+  await checkLimit(await post({ message: "Fourth song" }), /email address/, hour);
   await tick();
   assert.equal(db.prepare("SELECT source FROM submissions WHERE rowid = 1").get().source, null);
+});
+
+test("five artists can share an IP and the sixth can retry when the first slot expires", async t => {
+  const { post, advance, sent } = setup(t);
+  const artist = i => ({ artist: "Band " + i, email: "band" + i + "@example.org" });
+  for (let i = 1; i <= 5; i++) {
+    assert.equal((await post(artist(i))).status, 200);
+    advance(hour);
+  }
+  await checkLimit(await post(artist(6)), /network/, 7 * hour);
+  assert.equal((await post(artist(7), otherIP)).status, 200);
+  advance(7 * hour);
+  assert.equal((await post(artist(6))).status, 200);
+  await checkLimit(await post(artist(8)), /network/, hour);
+  assert.equal(sent.length, 7);
+});
+
+test("duplicates wait 24 hours across IPs, lost-response retries succeed without sending twice", async t => {
+  const { post, sent, advance, tick } = setup(t);
+  const first = { requestId: "retry" };
+  assert.equal((await post(first)).status, 200);
+  await checkLimit(await post({ email: sample.email.toUpperCase(),
+    message: sample.message.replace("\n", "\r\n") + " " }, otherIP), /already received/, 24 * hour);
+  assert.equal((await post({ ...first, music: "https://example.org/another" })).status, 200);
+  assert.equal((await post(first)).status, 200);
+  await checkLimit(await post(), /already received/, 24 * hour);
+  assert.equal(sent.length, 2);
+  advance(24 * hour - 1);
+  await tick();
+  await checkLimit(await post(), /already received/, 1);
+  advance(1);
+  assert.equal((await post()).status, 200);
+  assert.equal(sent.length, 3);
+});
+
+test("the longest active wait wins, including for plain HTML submissions", async t => {
+  const { post, advance } = setup(t);
+  await post();
+  advance(18 * hour);
+  await post({ message: "Second" });
+  await post({ message: "Third" });
+  await checkLimit(await post(), /email address/, 12 * hour);
+  const plain = await post({}, { Accept: "text/html" });
+  assert.equal(plain.status, 429);
+  assert.match(await plain.text(), /email address.*Try again at .*GMT/);
+});
+
+test("concurrent requests cannot exceed any of the three limits", async t => {
+  for (const [expected, fields] of [
+    [1, () => ({})],
+    [2, i => ({ message: "Song " + i })],
+    [5, i => ({ email: "artist" + i + "@example.org" })],
+  ]) {
+    const { post, sent, db } = setup(t);
+    const burst = await Promise.all(Array.from({ length: 8 }, (_, i) => post(fields(i))));
+    assert.equal(burst.filter(r => r.status === 200).length, expected);
+    assert.equal(burst.filter(r => r.status === 429).length, 8 - expected);
+    assert.equal(sent.length, expected);
+    assert.equal(db.prepare("SELECT COUNT(*) AS count FROM submissions").get().count, expected);
+  }
 });
 
 test("reject invalid inputs before storage and keep email routing server-side", async t => {

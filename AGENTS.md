@@ -166,8 +166,10 @@ separately authorized release.
   `YoutubeEmbed.js` reads `data-youtube-url` from embed elements. Keep markup
   and script selectors in sync.
 - The Contact form posts to the Worker. Keep field names and limits in sync
-  with `Worker.mjs`. It saves entries before sending email and allows two per
-  public IP in a rolling 12 hours. Keep the destination in the Worker secret
+  with `Worker.mjs`. It saves entries before sending email. Each rolling
+  12 hours allows two submissions per email and five per public IP. Block
+  identical entries for 24 hours and preserve safe retries of the same request.
+  Keep the destination in the Worker secret
   `SUBMISSIONS_INBOX`. Support JSON confirmation for `ArtistSubmission.js`
   and a normal POST with a redirect for browsers without JavaScript.
 - Product pages include inline Shopify configuration. Keep each product ID
