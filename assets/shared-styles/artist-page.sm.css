@@ -1,102 +1,23 @@
 @media (max-width: 768px) {
-    .artist-section {
-        display: block;
-        padding-top: 28px;
-    }
+  .artist-section {
+    display: block;
+  }
 
-    .artist-name {
-        font-size: min(13.5vw, 60px);
-    }
+  .artist-image {
+    margin-top: var(--item-gap);
+  }
 
-    .artist-location {
-        font-size: clamp(18px, 4.5vw, 22px);
-    }
+  .mcr-player__label {
+    font-size: clamp(20px, 4.5vw, 24px);
+  }
 
-    .artist-image {
-        margin-top: 20px;
-    }
+  .mcr-player__track {
+    font-size: clamp(14px, 3vw, 16px);
+    transform: translateY(1px);
+    margin-inline: 12px 8px;
+  }
 
-    .artist-bar:has(> *) {
-        margin-top: 16px;
-    }
-
-    .mcr-player__label {
-        font-size: clamp(20px, 4.5vw, 24px);
-    }
-
-    .mcr-player__track {
-        font-size: clamp(14px, 3vw, 16px);
-        transform: translateY(1px);
-        margin: 0 9px 0 14px;
-    }
-
-    .artist-social-icons {
-        justify-content: center;
-        gap: clamp(8px, 4vw, 22px);
-    }
-
-    .artist-social-icons a {
-        min-width: 44px;
-    }
-
-    .description-section {
-        line-height: 1.6;
-    }
-
-    .yt-embed {
-        flex-basis: 100%;
-    }
-
-    .related-merch-section {
-        margin-bottom: 12px;
-    }
-
-    .store-section {
-        padding-block: 10px;
-    }
-
-    .store-grid {
-        --card-gap: 12px;
-        gap: var(--card-gap);
-    }
-
-    .merch-link {
-        flex-basis: max(30%, 156px);
-    }
-
-    .merch-block {
-        max-width: 200px;
-        border-width: 2px;
-    }
-
-    .merch-block-product-image {
-        transform: scale(1.08);
-    }
-
-    .merch-block:hover {
-        transform: none;
-    }
-
-    .merch-block:hover .default-image {
-        opacity: 1;
-    }
-
-    .merch-block:hover .hover-image {
-        opacity: 0;
-    }
-
-    .merch-block.scrolled .default-image {
-        opacity: 0;
-    }
-
-    .merch-block.scrolled .hover-image {
-        opacity: 1;
-    }
-}
-
-/* Keep an unpaired card the same width as the two above it. */
-@media (min-width: 360px) and (max-width: 600px) {
-    .merch-link:not(:only-child) {
-        flex: 0 0 calc((100% - var(--card-gap)) / 2);
-    }
+  .yt-embed {
+    flex-basis: 100%;
+  }
 }

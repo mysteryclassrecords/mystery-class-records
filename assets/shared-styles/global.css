@@ -6,46 +6,367 @@
   text-decoration: none;
 }
 
+/* Layout and typography */
 :root {
+  /* Scale the desktop layout together on large displays, up to double size. */
+  font-size: clamp(100%, min(0.8vw, 1.5vh), 200%);
+  /* Keep the same horizontal alignment on short and long pages. */
+  overflow-y: scroll;
+
+  --ink: #0B1215;
+  --paper: #F3F4F6;
+  --display-font: "ringold-sans", Impact, sans-serif;
+  --body-font: "articulat-cf", Arial, sans-serif;
+  --accent-font: "coolvetica", Arial, sans-serif;
+  --reading-width: 68ch;
+  --body-size: clamp(17px, 1.5vw, 1.375rem);
+  --title-size: clamp(48px, 8vw, 7rem);
+  --heading-size: clamp(32px, 3.4vw, 3rem);
+  --detail-size: clamp(16px, 1.25vw, 1.1875rem);
+  --section-space: clamp(32px, 4.2vw, 4rem);
+  --item-gap: clamp(16px, 2vw, 2rem);
+  /* Keep full-width backgrounds while aligning content on large screens. */
+  --page-inset: max(16px, 5vw, (100% - 90rem) / 2);
   --icon-hover-scale: 1.15;
   --icon-transition: transform 0.2s ease;
 }
 
 body {
-  background-color: #0B1215;
-  color: #F3F4F6;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--ink);
+  color: var(--paper);
+  font: 500 var(--body-size)/1.55 var(--body-font);
 }
 
 .uppercase {
   text-transform: uppercase;
 }
 
-/* Size all three labels from the card width, keeping the bottom fifth fixed. */
-.merch-block-details-container {
+:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}
+
+.roster-section,
+.about-section,
+.contact-section,
+.store-section {
+  padding: var(--section-space) var(--page-inset);
+}
+
+.store-section {
+  background-color: var(--paper);
+  color: var(--ink);
+}
+
+.page-title {
+  font: 400 var(--title-size)/0.95 var(--display-font);
+  text-transform: uppercase;
+  margin-bottom: var(--item-gap);
+}
+
+@media (max-width: 768px) {
+  .page-title {
+    text-align: center;
+  }
+}
+
+.description-section,
+.about-text {
+  text-wrap: pretty;
+  overflow-wrap: anywhere;
+}
+
+.description-section p + p,
+.about-text p + p {
+  margin-top: 1em;
+}
+
+.download-help a,
+.about-text a,
+.contact-content a,
+.artist-contact a {
+  display: inline-block;
+  max-width: 100%;
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+  overflow-wrap: anywhere;
+}
+
+.download-help a,
+.about-text a,
+.contact-content a {
+  margin-top: 0.8em;
+  font-size: var(--detail-size);
+}
+
+.download-help a:hover,
+.about-text a:hover,
+.contact-content a:hover,
+.artist-contact a:hover {
+  text-decoration-thickness: 2px;
+}
+
+.download-button,
+.streaming-links a,
+.pre-order-button,
+.bulletin-board__button,
+.submission-form button {
+  padding: 0.6em 1.6em;
+  min-height: 48px;
+  border: none;
+  border-radius: 999px;
+  background: var(--paper);
+  color: var(--ink);
+  font: italic 400 clamp(20px, 1.8vw, 1.625rem)/1.1 var(--accent-font);
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.download-button:focus-visible,
+.streaming-links a:focus-visible,
+.pre-order-button:focus-visible,
+.bulletin-board__button:focus-visible {
+  outline-color: var(--paper);
+}
+
+.download-button:hover,
+.streaming-links a:hover,
+.pre-order-button:hover,
+.bulletin-board__button:hover,
+.submission-form button:enabled:hover {
+  transform: scale(1.05);
+}
+
+/* Artist and release headings */
+.artist-name,
+.product-title,
+.download-name {
+  font: 400 clamp(42px, 5vw, 4.75rem)/0.96 var(--display-font);
+  text-transform: uppercase;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
+.artist-location,
+.download-artist,
+.product-artist {
+  font: italic 400 clamp(20px, 2.1vw, 1.875rem)/1.2 var(--accent-font);
+}
+
+.artist-location,
+.download-artist {
+  text-transform: uppercase;
+  margin-top: 4px;
+}
+
+/* The embedded controls have their own fixed pixel sizes. */
+.product-buy-button,
+.bandcamp-player {
+  zoom: clamp(1, 1rem / 16px, 2);
+}
+
+/* Social links and videos */
+.artist-social-icons,
+.artist-socials,
+.footer-social {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: clamp(8px, 1vw, 1rem);
+}
+
+.artist-social-icons a,
+.artist-socials a,
+.footer-social a {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+}
+
+.artist-social-icons img,
+.artist-socials img,
+.footer-social img {
+  width: clamp(30px, 2.6vw, 2.375rem);
+  height: auto;
+  transition: var(--icon-transition);
+}
+
+.artist-social-icons a:hover img,
+.artist-socials a:hover img,
+.footer-social a:hover img {
+  transform: scale(var(--icon-hover-scale));
+}
+
+.yt-embed iframe,
+.video-container iframe {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+}
+
+@media (max-width: 768px) {
+  .artist-name,
+  .product-title,
+  .download-name {
+    font-size: min(10.75vw, 3.75rem);
+  }
+
+  .artist-social-icons,
+  .artist-socials {
+    justify-content: center;
+    gap: clamp(6px, 3.5vw, 1.25rem);
+  }
+}
+
+.construction {
+  display: grid;
+  align-content: center;
+  padding: var(--section-space) var(--page-inset);
+  text-align: center;
+}
+
+.construction .page-title {
+  font-size: var(--heading-size);
+  text-wrap: balance;
+}
+
+/* Main grids. Keep incomplete rows at the same card size. */
+.store-grid,
+.roster-grid {
+  --columns: 4;
+  --main-card-gap: clamp(12px, 2.2vw, 2rem);
+  --card-gap: var(--main-card-gap);
+  --card-border: 0.25rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--card-gap);
+}
+
+@media (max-width: 1280px) {
+  .store-grid,
+  .roster-grid {
+    --columns: 3;
+    --card-border: 3px;
+  }
+}
+
+@media (max-width: 768px) {
+  .store-grid,
+  .roster-grid {
+    --columns: 2;
+    --card-border: 2px;
+  }
+}
+
+@media (max-width: 349px) {
+  .store-grid,
+  .roster-grid {
+    --columns: 1;
+  }
+}
+
+.merch-link,
+.artist-link {
+  flex: 0 0 calc((100% - (var(--columns) - 1) * var(--card-gap)) / var(--columns));
+  min-width: 0;
+  color: inherit;
+}
+
+.merch-block,
+.artist-block {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  aspect-ratio: 1;
+  border: var(--card-border) solid var(--ink);
+  background: var(--paper);
+  color: var(--ink);
+  text-transform: uppercase;
+  transition: transform 0.3s ease;
+}
+
+.merch-block-image-container,
+.artist-block-image-container {
+  flex: 1;
+  min-height: 0;
+  position: relative;
+  overflow: hidden;
+}
+
+.merch-block-product-image,
+.artist-block-image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.merch-block-product-image {
+  transition: opacity 0.35s ease-in-out;
+}
+
+.merch-block .hover-image {
+  opacity: 0;
+}
+
+@media (min-width: 769px) {
+  .merch-block:hover,
+  .artist-block:hover {
+    transform: scale(1.04);
+  }
+
+  .merch-block:hover .default-image {
+    opacity: 0;
+  }
+
+  .merch-block:hover .hover-image {
+    opacity: 1;
+  }
+}
+
+@media (max-width: 768px) {
+  .merch-block.scrolled .default-image {
+    opacity: 0;
+  }
+
+  .merch-block.scrolled .hover-image {
+    opacity: 1;
+  }
+}
+
+/* The image fills four fifths. Size labels from the remaining strip's width. */
+.merch-block-details-container,
+.artist-block-details-container {
   container-type: inline-size;
   display: flex;
   min-height: 0;
   flex: 0 0 20%;
-  border-top: 4px solid #0B1215;
+  border-top: var(--card-border) solid var(--ink);
 }
 
 .merch-block-names-container {
-  flex: 3;
+  flex: 0 0 75%;
   min-width: 0;
   display: flex;
   flex-direction: column;
   justify-content: center;
-  gap: 0.85cqi;
-  padding-top: 0.5cqi;
-  padding-inline: 8px;
-  border-right: 4px solid #0B1215;
+  gap: 0.8cqi;
+  padding: 0.5cqi 2.4cqi 0;
+  border-right: var(--card-border) solid var(--ink);
 }
 
 .merch-block-artist-name,
 .merch-block-product-name,
 .merch-block-price {
   width: 100%;
-  color: #0B1215;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -53,15 +374,11 @@ body {
 }
 
 .merch-block-artist-name {
-  font-family: "coolvetica", sans-serif;
-  font-weight: 700;
-  font-size: clamp(12px, 5px + 5cqi, 26px);
+  font: 700 clamp(12px, 0.3125rem + 5cqi, 1.625rem)/1.16 var(--accent-font);
 }
 
 .merch-block-product-name {
-  font-family: "articulat-cf", sans-serif;
-  font-weight: 500;
-  font-size: clamp(10px, 6px + 3cqi, 18px);
+  font-size: clamp(10px, 0.375rem + 3cqi, 1.125rem);
 }
 
 .merch-block-price-container {
@@ -75,37 +392,51 @@ body {
 
 .merch-block-price {
   max-width: calc(100% - 4px);
-  font-family: "ringold-sans", sans-serif;
-  font-weight: 400;
-  font-size: clamp(16px, 12cqi, 40px);
-  line-height: 1.2;
+  font: 400 clamp(16px, 12cqi, 2.5rem)/1.2 var(--display-font);
   /* Center Ringold's raised numerals and leave room for the dollar sign. */
   transform: translateY(0.12em);
 }
 
-@media (max-width: 1280px) {
-  .merch-block-details-container {
-    border-top-width: 3px;
-  }
-
-  .merch-block-names-container {
-    border-right-width: 3px;
-    padding-inline: 6px;
-  }
-
-  .related-merch-section .merch-block-names-container {
-    padding-inline: 4px;
-  }
+/* Merchandise on artist and product pages */
+.related-merch-section {
+  padding-inline: var(--page-inset);
+  margin-bottom: var(--item-gap);
 }
 
-@media (max-width: 768px) {
-  .merch-block-details-container {
-    border-top-width: 2px;
-  }
+.rainbow-container-top img,
+.rainbow-container-bottom img {
+  width: 100%;
+  height: clamp(14px, 2vw, 1.75rem);
+  display: block;
+}
 
-  .merch-block-names-container {
-    border-right-width: 2px;
-    padding-inline: 4px;
+.related-merch-section .store-section {
+  padding: var(--item-gap) 0;
+  color: inherit;
+  background: transparent;
+}
+
+.related-merch-section .store-heading,
+.artist-videos__header,
+.video-heading,
+.contact-content h2 {
+  font: 400 var(--heading-size)/1 var(--display-font);
+  text-transform: uppercase;
+}
+
+.related-merch-section .store-heading {
+  text-align: center;
+  margin-bottom: var(--item-gap);
+}
+
+.related-merch-section .store-grid {
+  --card-gap: clamp(12px, 1.8vw, 1.5rem);
+  justify-content: center;
+}
+
+@media (min-width: 769px) {
+  .related-merch-section .store-grid {
+    padding-inline: 2%;
   }
 }
 

@@ -1,7 +1,9 @@
 /* General Styling */
 :root {
-  --header-height: 105px;
-  --rainbow-height: 5px;
+  --header-height: clamp(80px, 7vw, 6.5rem);
+  --nav-size: clamp(22px, 2.5vw, 2.375rem);
+  --nav-gap: clamp(20px, 3vw, 3rem);
+  --rainbow-height: 0.3125rem;
 }
 
 /* Header */
@@ -16,33 +18,39 @@
   width: 100%;
   height: var(--header-height);
   transition: transform 0.3s ease, height 0.3s ease;
-  padding: 0;
-  margin: 0;
+  padding-inline: var(--page-inset);
   overflow: hidden;
 }
 
-.header .logo img {
-  margin-top: var(--rainbow-height);
-  margin-left: 20px;
-  width: 68px;
-  height: 56px;
-  transition: width 0.3s ease, height 0.3s ease;
+.logo a,
+.logo img {
+  display: block;
 }
 
-.nav {
-  gap: 40px;
+.logo img {
+  width: clamp(54px, 4.8vw, 4.25rem);
+  aspect-ratio: 68 / 58;
+  height: auto;
+}
+
+.nav,
+.footer-nav {
   display: flex;
   align-items: center;
-  margin: 0 60px 0 0;
+  gap: var(--nav-gap);
 }
 
-.nav a {
+.nav a,
+.footer-nav a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  /* Optically center Ringold's uppercase letters. */
+  padding-top: 0.18em;
   text-transform: uppercase;
-  font-family: "ringold-sans", sans-serif;
-  font-weight: 400;
-  font-size: 40px;
-  color: #F3F4F6;
-  transition: font-size 0.3s ease;
+  font: 400 var(--nav-size)/1 var(--display-font);
+  color: var(--paper);
 }
 
 /* .nav .cart-container {
@@ -143,22 +151,7 @@
 /* Laptop Media Query */
 @media (max-width: 1280px) {
   :root {
-    --header-height: 85px;
     --rainbow-height: 4px;
-  }
-
-  .header .logo img {
-    width: 60px;
-    height: 50px;
-  }
-
-  .nav {
-    gap: min(3vw, 30px);
-    margin-right: min(5vw, 50px);
-  }
-
-  .nav a {
-    font-size: 30px;
   }
 
   /* .nav .cart-container {
@@ -187,7 +180,7 @@
 /* Mobile Media Query */
 @media (max-width: 768px) {
   :root {
-    --bar-height: 75px;
+    --bar-height: 72px;
     --header-height: var(--bar-height);
     --rainbow-height: 3px;
   }
@@ -198,11 +191,16 @@
     --header-height: min(300px, 100dvh - var(--rainbow-height));
   }
 
-  .header .logo img {
+  .header .logo {
     position: absolute;
-    top: 10px;
+    top: 0;
+    display: flex;
+    align-items: center;
+    height: var(--bar-height);
+  }
+
+  .logo img {
     width: 50px;
-    height: 40px;
   }
 
   .nav {
@@ -210,7 +208,6 @@
     inset: var(--bar-height) 0 0;
     flex-direction: column;
     gap: 0;
-    margin: 0;
     padding-bottom: 12px;
     overflow-y: auto;
     opacity: 0;
@@ -224,12 +221,9 @@
   }
 
   .nav a {
-    display: flex;
-    align-items: center;
-    justify-content: center;
     flex: 1 0 48px;
     min-width: 50%;
-    font-size: 20px;
+    font-size: 24px;
   }
 
   /* .nav .cart-container {
@@ -255,10 +249,10 @@
   } */
 
   .hamburger-icon {
-    display: block;
+    display: flex;
     position: absolute;
-    top: 16px;
-    right: 23px;
+    top: calc((var(--bar-height) - 44px) / 2);
+    right: calc(var(--page-inset) - 7px);
   }
 
   .hamburger-icon img {

@@ -20,10 +20,10 @@
 
     <!-- Fonts and Stylesheets -->
     <link rel="stylesheet" href="https://use.typekit.net/chq5wda.css"> <!-- Adobe Fonts Embed Code -->
-    <link rel="stylesheet" href="/assets/shared-styles/global.css?v=0575620e6245">
-    <link rel="stylesheet" href="/assets/shared-styles/header.css?v=4544fc157a72">
-    <link rel="stylesheet" href="/assets/shared-styles/footer.css?v=f0d441dae07c">
-    <link rel="stylesheet" href="contact.css?v=9aaa88e127e4">
+    <link rel="stylesheet" href="/assets/shared-styles/global.css?v=d21262fa6c92">
+    <link rel="stylesheet" href="/assets/shared-styles/header.css?v=c20987a5ad2e">
+    <link rel="stylesheet" href="/assets/shared-styles/footer.css?v=69463a5e9acb">
+    <link rel="stylesheet" href="contact.css?v=d8bdd6ebbdd5">
   </head>
 
   <body>
@@ -50,13 +50,13 @@
     <div class="header-spacer"></div>
 
     <!-- Contact Section -->
-    <main class="contact-section" id="thanks">
-      <h1 class="contact-heading">Contact</h1>
+    <main class="contact-section">
+      <h1 class="page-title contact-heading">Contact</h1>
       <div class="contact-content">
-        <section class="submission-confirmation">
-          <h2>Thanks for the music!</h2>
-          <p>We’ve received your submission.</p>
-          <a href="/contact/">Send another submission</a>
+        <section class="general-inquiries">
+          <h2>General inquiries</h2>
+          <p>Want to stock our releases in your store? Email us about bulk orders or anything else.</p>
+          <a href="mailto:contact@mysteryclassrecords.com">contact@mysteryclassrecords.com</a>
         </section>
 
         <div class="artist-submissions">
@@ -65,7 +65,18 @@
           <p>Entering a contest? Include the contest name in your message.</p>
         </div>
 
+        <section class="submission-confirmation" id="thanks">
+          <h2>Thanks for the music!</h2>
+          <p>We’ve received your submission.</p>
+          <a href="/contact/">Send another submission</a>
+        </section>
+
         <form class="submission-form" aria-labelledby="submissions-heading" action="/api/submissions" method="post">
+          <p class="submission-error" role="alert" hidden data-limit></p>
+          <p class="submission-error" role="alert" hidden data-failure>
+            We couldn’t confirm your submission. Try again or email
+            <a href="mailto:submissions@mysteryclassrecords.com">submissions@mysteryclassrecords.com</a>.
+          </p>
           <label>
             Artist or band name
             <input type="text" name="artist" autocomplete="organization" maxlength="120" required>
@@ -87,18 +98,7 @@
             <textarea name="message" rows="4" maxlength="3000" required></textarea>
           </label>
           <button type="submit">Send music</button>
-          <p class="submission-error" role="alert" hidden data-limit></p>
-          <p class="submission-error" role="alert" hidden data-failure>
-            We couldn’t confirm your submission. Try again or email
-            <a href="mailto:submissions@mysteryclassrecords.com">submissions@mysteryclassrecords.com</a>.
-          </p>
         </form>
-
-        <section class="general-inquiries">
-          <h2>General inquiries</h2>
-          <p>Want to stock our releases in your store? Email us about bulk orders or anything else.</p>
-          <a href="mailto:contact@mysteryclassrecords.com">contact@mysteryclassrecords.com</a>
-        </section>
       </div>
     </main>
 

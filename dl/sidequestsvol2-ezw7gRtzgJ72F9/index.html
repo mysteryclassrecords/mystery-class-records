@@ -13,10 +13,10 @@
 
     <!-- Fonts and Stylesheets -->
     <link rel="stylesheet" href="https://use.typekit.net/chq5wda.css"> <!-- Adobe Fonts Embed Code -->
-    <link rel="stylesheet" href="/assets/shared-styles/global.css?v=0575620e6245">
-    <link rel="stylesheet" href="/assets/shared-styles/header.css?v=4544fc157a72">
-    <link rel="stylesheet" href="/assets/shared-styles/footer.css?v=f0d441dae07c">
-    <link rel="stylesheet" href="/assets/shared-styles/download-page.css?v=6f1cf0c50fdd">
+    <link rel="stylesheet" href="/assets/shared-styles/global.css?v=d21262fa6c92">
+    <link rel="stylesheet" href="/assets/shared-styles/header.css?v=c20987a5ad2e">
+    <link rel="stylesheet" href="/assets/shared-styles/footer.css?v=69463a5e9acb">
+    <link rel="stylesheet" href="/assets/shared-styles/download-page.css?v=2fb2c4fff59d">
   </head>
   
   <body>
@@ -45,63 +45,48 @@
   <div class="rainbow-strip"></div>
   <div class="header-spacer"></div>
 
-    <!-- Hero Section -->
-    <main class="hero-section">
-      <div class="hero-inner">
-        <div class="album-art-wrap" aria-hidden="true">
-          <img
-            class="album-art"
-            src="/assets/images/products/mystery-class-records/side-quests-vol-2/mystery-class-records-side-quests-vol-2-cover-art.webp"
-            alt="Side Quests Vol. 2 cover art"
-            loading="eager"
-          />
-        </div>
-
-        <div class="hero-heading">
-          <h1 class="download-name">Side Quests Vol. 2</h1>
-          <p class="artist-name">Various Artists</p>
-          <p class="hero-subtitle">Your download is ready.</p>
-        </div>
-
-        <section class="download-card" aria-label="Download options">
-          <a id="downloadBtn" class="btn-primary" href="https://pub-88972048ad404e079668f097520377f3.r2.dev/Side%20Quests%20Vol.%202/Side%20Quests%20Vol.%202.zip" download>
-            Download Full Album
-          </a>
-
-          <p class="download-meta">
-            Includes high-quality MP3 files + cover art.
-          </p>
-        </section>
-
-        <section class="links-card" aria-label="Streaming links">
-          <h2 class="section-title">Prefer to stream?</h2>
-          <div class="link-grid">
-            <a class="pill" href="https://music.apple.com/us/album/side-quests-vol-2/1878812953" target="_blank" rel="noopener">Apple Music</a>
-            <a class="pill" href="https://open.spotify.com/album/3ASWbZC3hGgQpXUNDHJYcY" target="_blank" rel="noopener">Spotify</a>
-            <a class="pill" href="https://music.youtube.com/playlist?list=OLAK5uy_n0oq7yHM2LqHHAMy7YjEyEEAySEVNM5RI" target="_blank" rel="noopener">YouTube Music</a>
+    <!-- Release download -->
+    <main class="download-page">
+      <div class="download-release">
+        <img
+          class="album-art"
+          src="/assets/images/products/mystery-class-records/side-quests-vol-2/mystery-class-records-side-quests-vol-2-cover-art.webp"
+          alt="Side Quests Vol. 2 cover art"
+          loading="eager"
+        />
+        <div class="download-details">
+          <div>
+            <h1 class="download-name">Side Quests Vol. 2</h1>
+            <p class="download-artist">Various Artists</p>
           </div>
-          <p class="fineprint">
-            Streaming links optional—this NFC copy is yours to keep.
-          </p>
-        </section>
 
-        <section id="help" class="help-card" aria-label="Download help">
-          <h2 class="section-title">If your download didn’t start</h2>
-          <ol class="help-list">
-            <li>Tap <span class="kbd">Download Full Album</span> again and press <span class="kbd">Download</span> in the pop-up.</li>
-            <li>
-              <strong>iPhone/iPad:</strong> Tap the down arrow next to the address bar, open <span class="kbd">Downloads</span>, then tap the file to open it in the <span class="kbd">Files</span> app. Tap the ZIP once to unzip.
-            </li>
-            <li>
-              <strong>Android:</strong> Check your notification tray or open <span class="kbd">Files</span> → <span class="kbd">Downloads</span>.
-            </li>
-          </ol>
-          <p class="help-small">
-            Still stuck? Email <a class="inline-link" href="mailto:contact@mysteryclassrecords.com">contact@mysteryclassrecords.com</a>.
-          </p>
-        </section>
+          <div>
+            <a id="downloadBtn" class="download-button" href="https://pub-88972048ad404e079668f097520377f3.r2.dev/Side%20Quests%20Vol.%202/Side%20Quests%20Vol.%202.zip" download>
+              Download Full Album
+            </a>
+          </div>
 
+          <nav aria-labelledby="streaming-heading">
+            <h2 id="streaming-heading">Stream</h2>
+            <div class="streaming-links">
+              <a href="https://music.apple.com/us/album/side-quests-vol-2/1878812953" target="_blank" rel="noopener">Apple Music</a>
+              <a href="https://open.spotify.com/album/3ASWbZC3hGgQpXUNDHJYcY" target="_blank" rel="noopener">Spotify</a>
+              <a href="https://music.youtube.com/playlist?list=OLAK5uy_n0oq7yHM2LqHHAMy7YjEyEEAySEVNM5RI" target="_blank" rel="noopener">YouTube Music</a>
+            </div>
+          </nav>
+        </div>
       </div>
+
+      <section id="help" class="download-help">
+        <h2>Download help</h2>
+        <div>
+          <p>If the download didn’t start, tap <em>Download Full Album</em> again and choose <em>Download</em> when prompted.</p>
+          <p><strong>On iPhone or iPad,</strong> open the Files app, go to Downloads, and tap the ZIP file to unpack it.</p>
+          <p><strong>On Android,</strong> check your notifications or open Downloads in the Files app.</p>
+          <p>Still stuck? Email us.</p>
+          <a href="mailto:contact@mysteryclassrecords.com">contact@mysteryclassrecords.com</a>
+        </div>
+      </section>
     </main>
 
     <!-- Footer Section -->

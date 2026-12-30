@@ -1,37 +1,47 @@
 @media (max-width: 768px) {
   .hero {
-    height: 66vh;
-  }
-
-  .hero-text {
-    top: 25px;
-    left: 15px;
+    min-height: clamp(300px, 66svh, 660px);
   }
 
   .hero-title {
-    font-size: 42px;
+    font-size: min(12.5vw, 72px);
   }
 
-  .hero-detail {
-    font-size: 17px;
-    margin-top: 5px;
-  }
-
+  /* Let the title span both columns above the artwork and release notes. */
   .featured-release {
-    padding: 30px 15px 0px 0px;
-    background-size: cover;
-    background-position: center top;
-    position: relative;
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  }
+
+  .release-text {
+    display: contents;
+  }
+
+  .release-title-container {
+    grid-area: 1 / 1 / 2 / -1;
+    justify-self: end;
+  }
+
+  .release-title,
+  .bulletin-board__title {
+    font-size: min(10vw, 56px);
   }
 
   .featured-release-hero {
-    position: absolute;
-    max-width: 520px;
+    grid-area: 2 / 1;
   }
 
-  .featured-release-hero img {
-    width: 50%;
-    margin: 0px 0px 70px 20px;
+  .featured-release-hero a {
+    width: 100%;
+  }
+
+  .release-description {
+    grid-area: 2 / 2;
+    font-size: 16px;
+  }
+
+  .pre-order-button {
+    grid-column: 1 / -1;
+    justify-self: end;
   }
 
   .falling-shapes {
@@ -42,132 +52,7 @@
     width: 20px;
   }
 
-  .release-text {
-    position: relative;
-    margin-bottom: 30px;
-    gap: 20px;
-  }
-
-  .release-heading {
-    font-size: 17px;
-    line-height: 0.6;
-  }
-
-  .release-title {
-    font-size: 33px;
-  }
-
-  .rainbow-underline {
-    height: 3px;
-  }
-
-  .release-text p {
-    font-size: 16px;
-    max-width: 40%;
-    padding-right: 6px;
-    border-radius: 15px;
-    line-height: 1.2;
-  }
-
-  .pre-order-button {
-    width: 140px;
-    height: 45px;
-    border-radius: 30px;
-    font-size: 18px;
-  }
-
   .bulletin-board {
-    padding: 30px 0px 0px 15px;
-    background-size: cover;
-    background-position: center top;
-    position: relative;
-    z-index: 10;
+    grid-template-columns: minmax(0, 1fr);
   }
-
-  .bulletin-board__content {
-    position: relative;
-    gap: 20px;
-    margin-bottom: 30px
-  }
-
-  .bulletin-board__eyebrow {
-    font-size: 17px;
-    line-height: 0.6;
-  }
-
-  .bulletin-board__title {
-    font-size: 33px;
-  }
-
-  .bulletin-board__underline {
-    height: 3px;
-  }
-
-  .bulletin-board__description {
-    font-size: 16px;
-    max-width: 200px;
-    padding-left: 6px;
-    border-radius: 15px;
-    line-height: 1.2;
-  }
-
-  .bulletin-board__button {
-    width: 140px;
-    height: 45px;
-    border-radius: 30px;
-    font-size: 18px;
-  }
-
-  .bulletin-board__hero {
-    max-width: 30%;
-  }
-
-  .store-section {
-    padding: 50px 5vw 30px;
-  }
-
-  .store-grid {
-    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-    gap: 5vw;
-    padding: 0;
-  }
-
-  .merch-block {
-    max-width: 200px;
-    border: 2px solid #0B1215;
-  }
-
-  .merch-block-product-image {
-    transform: scale(1.08);
-  }
-
-  .merch-block:hover .default-image {
-    opacity: 1;
-  }
-
-  .merch-block:hover .hover-image {
-    opacity: 0;
-  }
-
-  .merch-block .default-image {
-    opacity: 1;
-    transition: opacity 0.35s ease-in-out;
-  }
-
-  .merch-block .hover-image {
-    opacity: 0;
-    transition: opacity 0.35s ease-in-out;
-  }
-
-  .merch-block.scrolled .default-image {
-      opacity: 0;
-  }
-
-  .merch-block.scrolled .hover-image {
-      opacity: 1;
-  }
-
-  .see-all-button {
-    font-size: 15px;
-}
 }

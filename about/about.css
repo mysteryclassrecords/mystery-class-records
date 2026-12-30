@@ -1,135 +1,20 @@
-/* About Section */
-.about-section {
-  background-color: #0b1215;
-  width: 100vw;
-  overflow: hidden;
-  margin-bottom: 100px;
-  padding: 60px 6vw;
-}
-
-.about-heading {
-  text-transform: uppercase;
-  font-family: "ringold-sans", sans-serif;
-  font-size: 128px;
-  font-weight: 400;
-  color: #F3F4F6;
-  margin: 0 7vw 40px;
-  padding: 0;
-  text-align: left;
-}
-
 .about-content {
   display: flex;
   flex-direction: column;
   align-items: center;
-  margin: 0 auto;
-  max-width: 1200px;
+  gap: var(--section-space);
 }
 
 .about-image-container {
-  width: 400px;
-  height: auto;
-  margin-bottom: 80px;
+  width: min(65%, 22.5rem);
 }
 
 .about-image-container img {
+  display: block;
   width: 100%;
   height: auto;
-  display: block;
 }
 
 .about-text {
-    background-color: #0B1215;
-    color: #f3f4f6;
-    font-family: "articulat-cf", sans-serif;
-    font-weight: 500;
-    font-style: normal;
-    font-size: 28px;
-    padding: 50px;
-    margin: 0;
-    text-align: left;
-    height: auto;
-    line-height: 1.5;
-    transition: font-size 0.3s ease;
-  }
-
-  .about-text p {
-    max-width: 1600px;
-    margin: auto;
-  }
-
-.mcr-signature {
-  text-align: left;
-  display: block;
-  margin-top: 20px;
-}
-
-.about-text a {
-  display: inline-block;
-  margin-top: 16px;
-  color: inherit;
-  font-size: 20px;
-  line-height: 1.5;
-  text-decoration: underline;
-  text-underline-offset: 4px;
-  overflow-wrap: anywhere;
-}
-
-.about-text a:hover {
-  text-decoration-thickness: 2px;
-}
-
-.about-text a:focus-visible {
-  outline: 2px solid currentColor;
-  outline-offset: 3px;
-}
-
-/* Laptop Media Query */
-@media (max-width: 1280px) {
-  .about-text a {
-    font-size: 17px;
-  }
-
-  .about-heading {
-    margin-inline: 6vw;
-    font-size: 100px;
-    margin-bottom: 40px;
-  }
-
-  .about-image-container {
-    width: 300px;
-    margin-bottom: 60px;
-  }
-
-  .about-text {
-    font-size: 20px;
-    line-height: 1.6;
-    max-width: 900px;
-  }
-}
-
-/* Mobile Media Query */
-@media (max-width: 768px) {
-  .about-section {
-    padding: 50px clamp(1px, 13vw, 45px) 60px;
-  }
-
-  .about-heading {
-    margin-inline: 0;
-    font-size: 42px;
-    margin-bottom: clamp(1px, 9vw, 40px);
-    text-align: center;
-  }
-
-  .about-image-container {
-    width: 250px;
-    margin-bottom: 40px;
-  }
-
-  .about-text {
-    font-size: 17px;
-    line-height: 1.5;
-    max-width: 100%;
-    padding: 0 5vw;
-  }
+  width: min(100%, var(--reading-width));
 }

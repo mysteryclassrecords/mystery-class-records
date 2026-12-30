@@ -19,7 +19,8 @@ and press materials.
 ## Repository structure
 
 - `index.html` and `home.*.css` define the homepage.
-- `about/`, `contact/`, `roster/`, and `store/` contain section landing pages and local CSS.
+- `about/`, `contact/`, `roster/`, and `store/` contain section landing pages.
+  Store uses the shared styles. The other three add local CSS.
 - Artist pages live under `roster/<artist>/`, for example `roster/powdr/`.
 - `store/<artist>/<product>/index.html` contains individual product pages.
   Use lowercase, hyphenated names and include the format for releases, such as
@@ -88,7 +89,10 @@ server with Ctrl+C. Serving from the root preserves directory URL behavior.
 - Maintain consistent styling across the site. Start with the shared reset
   and body colors in `global.css` (background `#0B1215`, text `#F3F4F6`).
   Match existing typography using Ringold Sans, Articulat CF, and Coolvetica.
-  See `assets/notes/fonts.txt` for weights and styles.
+  See `tools/fonts-used.txt` for weights and styles.
+- Use `.page-title` for the four landing page headings. Align page content
+  with `--page-inset` and use `--section-space` and `--item-gap` for spacing.
+  Large displays scale the shared type and layout limits together using rem.
 - Preserve stylesheet order. Shared styles precede page styles. Where split,
   load `.base.css`, then `.md.css` (up to 1280px), then `.sm.css` (up to 768px).
   About, Contact, and press kit styles use media queries within their CSS files.
@@ -133,8 +137,11 @@ separately authorized release.
 - Each directory's `index.html` defines its page. Headers, footers, and
   merchandise listings repeat across documents. For site-wide requests,
   locate all affected copies. Keep page-specific changes local.
-- `global.css` sizes merchandise labels and prices relative to each card.
-  Keep the details strip at 20% of the square card. Its scrolling labels
+- `global.css` defines the roster and merchandise grids. Keep the white Home
+  and Store grids identical. Rainbow-framed grids use their own widths and
+  spacing, with up to three columns on artists and four on products. The details
+  strip takes 20% of the inner height, with 75% of the strip's width for
+  merchandise names and 25% for the price. Its scrolling labels
   share the music player's animation and mobile speed adjustment.
 - Keep public page titles, descriptions, canonicals, Open Graph tags and
   JSON-LD in sync with the page. Match each product offer to the displayed

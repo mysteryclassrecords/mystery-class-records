@@ -1,33 +1,11 @@
 @media (max-width: 1280px) {
-  .hero {
-    height: 80vh;
+  .featured-release,
+  .bulletin-board {
+    gap: var(--item-gap);
   }
 
-  .hero-text {
-    top: 40px;
-    left: 40px;
-  }
-
-  .hero-title {
-    font-size: 80px;
-  }
-
-  .hero-detail {
-    font-size: 24px;
-    margin-top: 15px;
-  }
-
-  .featured-release {
-    padding: 40px 40px 0 40px;
-  }
-
-  .featured-release-hero {
-    flex: 0 1 1400px;
-  }
-
-  .featured-release-hero img {
-    width: 50%;
-    margin: 0px 0px 90px 50px;
+  .featured-release-hero a {
+    width: 94%;
   }
 
   .falling-shapes {
@@ -38,99 +16,7 @@
     width: 40px;
   }
 
-  .release-text {
-    margin-bottom: 40px;
-    gap: 40px;
-  }
-
-  .release-heading {
-    font-size: 20px;
-  }
-
-  .release-title {
-    font-size: 60px;
-  }
-
-  .rainbow-underline {
-    height: 4px;
-  }
-
-  .release-text p {
-    font-size: 20px;
-    max-width: 450px;
-    line-height: 1.2;
-    padding-right: 6px;
-    border-radius: 20px;
-  }
-
-  .pre-order-button {
-    width: 200px;
-    height: 66px;
-    font-size: 26px;
-    border-radius: 40px;
-  }
-
-  .bulletin-board {
-    padding: 40px 40px 40px;
-    gap: 40px;
-  }
-
-  .bulletin-board__content {
-    max-width: 650px;
-    gap: 40px;
-  }
-
-  .bulletin-board__eyebrow {
-    font-size: 20px;
-  }
-
-  .bulletin-board__title {
-    font-size: 60px;
-  }
-
-  .bulletin-board__underline {
-    height: 4px;
-  }
-
-  .bulletin-board__description {
-    font-size: 20px;
-    max-width: 450px;
-    padding-left: 6px;
-    border-radius: 20px;
-    line-height: 1.2;
-  }
-
-  .bulletin-board__button {
-    width: 200px;
-    height: 66px;
-    font-size: 26px;
-    border-radius: 40px;
-  }
-
-  .bulletin-board__hero {
-    flex: 0 1 340px;
-    margin-right: 40px;
-  }
-
   .bulletin-board__hero img {
     max-width: 340px;
   }
-
-  .store-section {
-    padding: 60px 12vw;
-  }
-
-  .store-grid {
-    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-    gap: 4vw;
-    padding: 0;
-  }
-
-  .merch-block {
-    border: 3px solid #0B1215;
-  }
-
-  .see-all-button {
-  font-size: 18px;
-}
 }
