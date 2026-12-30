@@ -112,11 +112,11 @@
 .footer-social a img {
   width: 40px;
   height: 40px;
-  transition: width 0.3s ease, height 0.3s ease, transform 0.3s ease;
+  transition: width 0.3s ease, height 0.3s ease, var(--icon-transition);
 }
 
 .footer-social a:hover img {
-  transform: scale(1.2);
+  transform: scale(var(--icon-hover-scale));
 }
 
 /* Laptop Media Query */

@@ -96,12 +96,12 @@
   -webkit-tap-highlight-color: transparent;
   width: 44px;
   height: 44px;
-  transition: transform 0.2s ease;
+  transition: var(--icon-transition);
 }
 
 @media (hover: hover) and (pointer: fine) {
   .mcr-player__btn:hover {
-    transform: scale(1.2);
+    transform: scale(var(--icon-hover-scale));
   }
 }
 
@@ -195,11 +195,11 @@
   width: 34px;
   height: auto;
   display: block;
-  transition: transform 0.2s ease;
+  transition: var(--icon-transition);
 }
 
 .artist-social-icons a:hover img {
-  transform: scale(1.15);
+  transform: scale(var(--icon-hover-scale));
 }
 
 /* Bio and videos */
@@ -301,7 +301,7 @@
 }
 
 .merch-block:hover {
-  transform: scale(1.03);
+  transform: scale(1.05);
 }
 
 .merch-block-image-container {
