@@ -160,9 +160,11 @@ separately authorized release.
   strip and spacer share the expanded height in `header.css`.
   `YoutubeEmbed.js` reads `data-youtube-url` from embed elements. Keep markup
   and script selectors in sync.
-- The Contact form posts to FormSubmit for email delivery. Keep reCAPTCHA
-  enabled and the `_honey` field hidden. On first use or after a recipient
-  change, confirm the activation email in the submissions inbox.
+- The Contact form posts to ShipMyForm. Keep the `_gotcha` spam field hidden.
+  `ArtistSubmission.js` checks for JSON confirmation and keeps the artist's
+  entries on failure. With JavaScript disabled, the form uses a normal POST.
+  The first submission from the live site triggers a one-time activation
+  email to the submissions inbox. See [instant endpoints](https://shipmyform.com/docs/instant).
 - Product pages include inline Shopify configuration. Keep each product ID
   associated with the intended release and format, and match the component
   container ID to the script's DOM lookup.

@@ -23,7 +23,7 @@
     <link rel="stylesheet" href="/assets/shared-styles/global.css?v=0575620e6245">
     <link rel="stylesheet" href="/assets/shared-styles/header.css?v=b26076cbe6e8">
     <link rel="stylesheet" href="/assets/shared-styles/footer.css?v=c5c14e7cf7f0">
-    <link rel="stylesheet" href="contact.css?v=4d5f0bf515cb">
+    <link rel="stylesheet" href="contact.css?v=498b45981c1a">
   </head>
 
   <body>
@@ -65,11 +65,11 @@
           <p>Entering a contest? Include the contest name in your message.</p>
         </div>
 
-        <form class="submission-form" aria-labelledby="submissions-heading" action="https://formsubmit.co/submissions@mysteryclassrecords.com" method="post">
+        <form class="submission-form" aria-labelledby="submissions-heading" action="https://shipmyform.com/to/submissions@mysteryclassrecords.com" method="post">
           <input type="hidden" name="_subject" value="Artist submission | Mystery Class Records">
-          <input type="hidden" name="_next" value="https://mysteryclassrecords.com/contact/#thanks">
-          <!-- Keep FormSubmit's default reCAPTCHA and discard submissions that fill this field. -->
-          <input type="text" name="_honey" tabindex="-1" autocomplete="off" hidden>
+          <input type="hidden" name="_redirect" value="https://mysteryclassrecords.com/contact/#thanks">
+          <!-- ShipMyForm treats a filled honeypot as spam. -->
+          <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" hidden>
 
           <label>
             Artist or band name
@@ -91,10 +91,11 @@
             Message
             <textarea name="message" rows="4" maxlength="3000" required></textarea>
           </label>
-          <div class="submission-actions">
-            <button type="submit">Send music</button>
-            <p>Sent via FormSubmit with reCAPTCHA spam protection.</p>
-          </div>
+          <button type="submit">Send music</button>
+          <p class="submission-error" role="alert" hidden>
+            We couldn’t confirm your submission. Try again or email
+            <a href="mailto:submissions@mysteryclassrecords.com">submissions@mysteryclassrecords.com</a>.
+          </p>
         </form>
 
         <section class="general-inquiries">
@@ -151,6 +152,7 @@
     <!-- Scripts -->
     <script src="/assets/scripts/CartToggleSticky.js" async></script>
     <script src="/assets/scripts/MobileHeaderExpand.js"></script>
+    <script src="/assets/scripts/ArtistSubmission.js"></script>
 
   </body>
 </html>

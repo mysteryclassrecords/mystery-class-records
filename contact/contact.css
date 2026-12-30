@@ -71,6 +71,7 @@
   color: inherit;
   border: 1px solid currentColor;
   border-radius: 0;
+  outline: none;
   font: 500 17px/1.4 "articulat-cf", sans-serif;
   scroll-margin-top: calc(var(--header-height) + 48px);
 }
@@ -86,25 +87,19 @@
   opacity: 0.7;
 }
 
-.contact-content :focus-visible {
+.contact-content :is(a, button):focus-visible {
   outline: 2px solid #F3F4F6;
   outline-offset: 3px;
 }
 
 .submission-message,
-.submission-actions {
+.submission-form button,
+.submission-error {
   grid-column: 1 / -1;
 }
 
-.submission-actions {
-  display: flex;
-  flex-direction: row-reverse;
-  justify-content: space-between;
-  align-items: center;
-  gap: 24px;
-}
-
-.submission-actions button {
+.submission-form button {
+  justify-self: end;
   padding: 14px 36px;
   background: #F3F4F6;
   color: #0B1215;
@@ -117,18 +112,20 @@
   transition: transform 0.2s ease;
 }
 
-.submission-actions button:hover {
+.submission-form button:enabled:hover {
   transform: scale(1.05);
 }
 
-.submission-actions p {
-  flex: 1 1 160px;
-  opacity: 0.8;
-  font-size: 14px;
-  max-width: 26ch;
+.submission-form button:disabled {
+  cursor: wait;
 }
 
-/* FormSubmit redirects to /contact/#thanks after submission. */
+.submission-error a {
+  display: inline;
+  margin: 0;
+}
+
+/* Show the confirmation at /contact/#thanks after submission. */
 .submission-confirmation,
 .contact-section:target .artist-submissions,
 .contact-section:target .submission-form {
@@ -164,11 +161,6 @@
 
   .submission-form label {
     font-size: 16px;
-  }
-
-  .submission-actions {
-    flex-wrap: wrap;
-    gap: 12px 20px;
   }
 }
 
@@ -211,15 +203,7 @@
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .submission-actions {
-    flex-direction: row;
-    justify-content: center;
-    text-align: center;
-  }
-
-  .submission-actions button,
-  .submission-actions p {
+  .submission-form button {
     width: 100%;
-    max-width: none;
   }
 }
