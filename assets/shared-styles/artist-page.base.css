@@ -156,30 +156,52 @@
 }
 
 .mcr-player__track {
-  flex: 1;
   text-align: center;
   font-family: "articulat-cf", sans-serif;
   font-weight: 500;
   font-size: 24px;
   color: #0B1215;
   line-height: 1.2;
-  display: inline-block;
+  display: flex;
   white-space: nowrap;
   overflow: hidden;
-  text-overflow: ellipsis;
   transform: translateY(4px);
   transition: font-size 0.3s ease;
   min-width: 0;
-  margin: 0 20px 0 5px;
+  margin: 0 11px 0 24px;
 }
 
-@keyframes track-breathe {
-  0%, 100% { transform: translateY(4px) scale(1); }
-  50%      { transform: translateY(4px) scale(1.025); }
+.mcr-player__track > span {
+  flex: none;
+  margin-inline: auto;
 }
 
-.mcr-player.is-playing .mcr-player__track {
-  animation: track-breathe 4s ease-in-out infinite;
+.mcr-player__track.is-scrolling {
+  --repeat-gap: 2em;
+  --fade-width: 0.5em;
+  gap: var(--repeat-gap);
+  mask-image: linear-gradient(to right,
+    transparent, black var(--fade-width), black calc(100% - var(--fade-width)), transparent);
+}
+
+.mcr-player__track.is-scrolling > span {
+  animation: track-scroll var(--scroll-duration) linear infinite;
+}
+
+@keyframes track-scroll {
+  from { transform: translateX(var(--fade-width)); }
+  to { transform: translateX(calc(var(--fade-width) - 100% - var(--repeat-gap))); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mcr-player__track {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  .mcr-player__track > span {
+    max-width: 100%;
+  }
 }
 
 .artist-social-icons {
@@ -215,7 +237,7 @@
   font-weight: 500;
   font-style: normal;
   font-size: 28px;
-  margin: 50px 0 50px 0;
+  margin-bottom: 50px;
   text-align: left;
   height: auto;
   line-height: 1.5;
@@ -234,8 +256,8 @@
   max-width: 1500px;
   margin: 0 auto 40px;
   padding: 0;
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(420px, 1fr));
+  display: flex;
+  flex-wrap: wrap;
   gap: 20px;
   align-items: start;
 }
@@ -249,8 +271,13 @@
   transition: font-size 0.3s ease;
   text-transform: uppercase;
   display: none;
-  grid-column: 1 / -1;
+  flex-basis: 100%;
   margin: 0;
+}
+
+.yt-embed {
+  flex: 1;
+  min-width: 0;
 }
 
 .yt-embed iframe {

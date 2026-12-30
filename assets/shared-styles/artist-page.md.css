@@ -45,7 +45,7 @@
 
     .mcr-player__track {
         font-size: 16px;
-        margin: 0px 10px 0px 5px;
+        margin: 0 11px 0 16px;
     }
 
     .artist-social-icons {
@@ -59,15 +59,7 @@
     .description-section {
         font-size: 24px;
         line-height: 1.5;
-        margin: 40px 0 40px 0;
-    }
-
-    .artist-videos {
-        max-width: 1500px;
-        margin: 0 auto;
-        gap: 24px;
-        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-
+        margin-bottom: 40px;
     }
 
     .artist-videos__header {

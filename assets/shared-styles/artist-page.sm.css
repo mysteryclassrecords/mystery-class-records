@@ -52,16 +52,7 @@
     .mcr-player__track {
         font-size: 14px;
         transform: translateY(1px);
-        margin-left: 8px;
-    }
-
-    @keyframes track-breathe {
-        0%, 100% { transform: translateY(1px) scale(1); }
-        50%      { transform: translateY(1px) scale(1.045); }
-    }
-
-    .mcr-player.is-playing .mcr-player__track {
-        animation: track-breathe 5s ease-in-out infinite;
+        margin: 0 9px 0 14px;
     }
 
     .artist-social-icons {
@@ -76,16 +67,12 @@
     .description-section {
         font-size: 18px;
         line-height: 1.8;
-        margin: 30px 0 20px 0;
+        margin-bottom: 30px;
     }
 
     .artist-videos {
-        max-width: 1500px;
-        margin: 0 auto;
-        padding: 0;
+        margin-bottom: 15px;
         gap: 15px;
-        align-items: start;
-        grid-template-columns: repeat(auto-fit, 1fr);
     }
 
     .artist-videos__header {
@@ -103,7 +90,7 @@
     }
 
     .yt-embed {
-        display: flex;
+        flex-basis: 100%;
     }
 
 

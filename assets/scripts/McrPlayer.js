@@ -1,6 +1,33 @@
 (function () {
   const players = document.querySelectorAll('.mcr-player');
 
+  function setupTrack(track) {
+    const pixelsPerSecond = 36;
+    const title = document.createElement('span');
+    title.textContent = track.textContent;
+    track.replaceChildren(title);
+
+    // Repeat the title visually without reading it twice to screen readers.
+    const repeat = title.cloneNode(true);
+    repeat.setAttribute('aria-hidden', 'true');
+
+    const observer = new ResizeObserver(() => {
+      const width = title.getBoundingClientRect().width;
+      const overflows = width > track.getBoundingClientRect().width;
+      track.classList.toggle('is-scrolling', overflows);
+      if (overflows) {
+        if (!repeat.isConnected) track.append(repeat);
+        const distance = width + parseFloat(getComputedStyle(track).columnGap);
+        track.style.setProperty('--scroll-duration', `${distance / pixelsPerSecond}s`);
+      } else {
+        repeat.remove();
+      }
+    });
+
+    observer.observe(track);
+    observer.observe(title);
+  }
+
   function pauseAllExcept(currentAudio) {
     document.querySelectorAll('.mcr-player__audio').forEach(a => {
       if (a !== currentAudio) {
@@ -15,7 +42,7 @@
     const src = player.getAttribute('data-src');
     const audio = player.querySelector('.mcr-player__audio');
     const btn = player.querySelector('.mcr-player__btn');
-    const progress = player.querySelector('.mcr-player__progress');
+    setupTrack(player.querySelector('.mcr-player__track'));
 
     // Load source
     audio.src = src;
