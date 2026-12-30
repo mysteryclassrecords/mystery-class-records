@@ -126,6 +126,10 @@
 }
 
 /* Show the confirmation at /contact/#thanks after submission. */
+.submission-confirmation {
+  grid-area: 1 / 2;
+}
+
 .submission-confirmation,
 .contact-section:target .artist-submissions,
 .contact-section:target .submission-form {
@@ -171,6 +175,7 @@
     gap: 28px;
   }
 
+  .submission-confirmation,
   .submission-form {
     grid-area: auto;
   }
