@@ -28,63 +28,42 @@
     observer.observe(title);
   }
 
-  function pauseAllExcept(currentAudio) {
-    document.querySelectorAll('.mcr-player__audio').forEach(a => {
-      if (a !== currentAudio) {
-        a.pause();
-        const p = a.closest('.mcr-player');
-        if (p) p.querySelector('.mcr-player__btn').textContent = '▶';
-      }
-    });
-  }
+  const tracks = document.querySelectorAll('.mcr-player__audio');
 
   players.forEach(player => {
-    const src = player.getAttribute('data-src');
     const audio = player.querySelector('.mcr-player__audio');
     const btn = player.querySelector('.mcr-player__btn');
+    const label = player.querySelector('.mcr-player__label');
     setupTrack(player.querySelector('.mcr-player__track'));
+    audio.src = player.dataset.src;
 
-    // Load source
-    audio.src = src;
-
-    btn.addEventListener('click', () => {
-      if (audio.paused) {
-        pauseAllExcept(audio);
-        audio.play();
-        player.classList.add('is-playing');
-      } else {
-        audio.pause();
-        player.classList.remove('is-playing');
-      }
-    });
-
-    audio.addEventListener('ended', () => {
-    });
-  });
-
-  document.querySelectorAll(".mcr-player").forEach((player) => {
-  const audio = player.querySelector(".mcr-player__audio");
-  const labelBtn = player.querySelector(".mcr-player__label");
-
-  // Ensure src is set from data-src
-  if (!audio.src) audio.src = player.dataset.src;
-
-  labelBtn.addEventListener("click", async () => {
-    // If already playing, do nothing (one-way switch)
-    if (!audio.paused) return;
-
-    try {
-      await audio.play();
-      player.classList.add("is-playing");
-    } catch (err) {
-      console.warn("Playback failed:", err);
+    function updateControls() {
+      const playing = !audio.paused && !audio.ended;
+      player.classList.toggle('is-playing', playing);
+      btn.setAttribute('aria-label', playing ? 'Pause' : 'Play');
+      label.setAttribute('aria-pressed', String(playing));
     }
+
+    function togglePlayback() {
+      if (!audio.paused) {
+        audio.pause();
+        return;
+      }
+
+      tracks.forEach(track => {
+        if (track !== audio) track.pause();
+      });
+      audio.play().catch(error => {
+        updateControls();
+        if (error.name !== 'AbortError') console.warn('Playback failed:', error);
+      });
+    }
+
+    btn.addEventListener('click', togglePlayback);
+    label.addEventListener('click', togglePlayback);
+    audio.addEventListener('play', updateControls);
+    audio.addEventListener('pause', updateControls);
+    audio.addEventListener('ended', updateControls);
+    updateControls();
   });
-
-  // Keep class in sync if audio ends or is paused elsewhere
-  audio.addEventListener("ended", () => player.classList.remove("is-playing"));
-  audio.addEventListener("pause", () => player.classList.remove("is-playing"));
-  audio.addEventListener("play", () => player.classList.add("is-playing"));
-});
-
 })();

@@ -96,13 +96,6 @@
   -webkit-tap-highlight-color: transparent;
   width: 44px;
   height: 44px;
-  transition: var(--icon-transition);
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .mcr-player__btn:hover {
-    transform: scale(var(--icon-hover-scale));
-  }
 }
 
 .mcr-player__btn svg {

@@ -40,20 +40,17 @@
   flex-direction: row;
   justify-content: center;
   align-items: center;
-  gap: 8vw;
+  flex-wrap: wrap;
+  gap: 8px 4vw;
 }
 
 .footer-nav a {
   text-transform: uppercase;
   font-family: "ringold-sans", sans-serif;
-  font-size: 40px;
+  font-size: min(2.8vw, 40px);
   font-weight: 400;
   color: #F3F4F6;
-  transition: font-size 0.3s ease, transform 0.3s ease;
-}
-
-.footer-nav a:hover {
-  transform: scale(1.1);
+  transition: font-size 0.3s ease;
 }
 
 .footer-horizontal-separator {
@@ -130,11 +127,11 @@
   }
 
   .footer-nav {
-    gap: 5vw;
+    column-gap: 3vw;
   }
 
   .footer-nav a {
-    font-size: 30px;
+    font-size: min(2.3vw, 30px);
   }
 
   .footer-bottom {
@@ -210,11 +207,11 @@
     margin-bottom: 15px;
     justify-content: center;
     text-align: center;
-    gap: clamp(1px, 5vw, 100px);
+    column-gap: 4vw;
   }
 
   .footer-nav a {
-    font-size: 22px;
+    font-size: min(5vw, 22px);
     text-align: center;
   }
 

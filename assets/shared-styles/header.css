@@ -42,11 +42,7 @@
   font-weight: 400;
   font-size: 40px;
   color: #F3F4F6;
-  transition: font-size 0.3s ease, transform 0.3s ease;
-}
-
-.nav a:hover {
-  transform: scale(1.1);
+  transition: font-size 0.3s ease;
 }
 
 /* .nav .cart-container {
