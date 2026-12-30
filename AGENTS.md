@@ -120,6 +120,9 @@ separately authorized release.
 - Each directory's `index.html` defines its page. Headers, footers, and
   merchandise listings repeat across documents. For site-wide requests,
   locate all affected copies. Keep page-specific changes local.
+- `global.css` sizes merchandise labels and prices relative to each card.
+  Keep the details strip at 20% of the square card. Its scrolling labels
+  share the music player's animation and mobile speed adjustment.
 - Keep public page titles, descriptions, canonicals, Open Graph tags and
   JSON-LD in sync with the page. Match each product offer to the displayed
   price and format. Use CSS for visual capitalization.

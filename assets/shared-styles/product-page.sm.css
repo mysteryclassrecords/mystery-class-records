@@ -146,26 +146,4 @@
     .merch-block.scrolled .hover-image {
         opacity: 1;
     }
-  
-    .merch-block-names-container {
-      padding: 2px 4px 0 4px;
-      border-right: 2px solid #0B1215;
-    }
-
-    .merch-block-details-container {
-      border-top: 2px solid #0B1215;
-    }
-    
-    .merch-block-artist-name {
-      font-size: clamp(12px, 1vw, 14px);
-      margin-bottom: 0px;
-    }
-    
-    .merch-block-product-name {
-      font-size: clamp(8px, 0.8vw, 9px);
-    }
-  
-    .merch-block-price {
-      font-size: clamp(8px, 90%, 16px);
-    }
 }

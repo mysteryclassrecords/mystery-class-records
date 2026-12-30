@@ -1,185 +1,102 @@
 @media (max-width: 768px) {
     .artist-section {
-        padding: 30px 30px 15px 30px;
-        height: auto;
+        display: block;
+        padding-top: 28px;
     }
-    
+
     .artist-name {
-        font-size: 48px;
-        margin: 0 0 5px 0;
+        font-size: min(13.5vw, 60px);
     }
 
     .artist-location {
-        font-size: 18px;
-        line-height: 1;
-        margin: 0 0 30px 0;
+        font-size: clamp(18px, 4.5vw, 22px);
     }
 
-    .artist-media {
-        margin: 0 auto 30px;
+    .artist-image {
+        margin-top: 20px;
     }
 
-    .artist-bar {
-        align-items: flex-start;
-        flex-direction: column;
-        gap: 15px;
-        margin: 20px 0 0 0;
-        align-items: stretch;
-    }
-
-    .mcr-player {
-        gap: 0px;
-        padding: 6px 4px 6px 4px;
-    }
-
-    .mcr-player__btn {
-        width: 36px;
-        height: 36px;
-    }
-
-    .mcr-player__btn svg {
-        width: 34px;
-    }
-
-    .mcr-player__meta {
-        gap: 10px;
+    .artist-bar:has(> *) {
+        margin-top: 16px;
     }
 
     .mcr-player__label {
-        font-size: 20px;
+        font-size: clamp(20px, 4.5vw, 24px);
     }
 
     .mcr-player__track {
-        font-size: 14px;
+        font-size: clamp(14px, 3vw, 16px);
         transform: translateY(1px);
         margin: 0 9px 0 14px;
     }
 
     .artist-social-icons {
-        gap: 25px;
+        justify-content: center;
+        gap: clamp(8px, 4vw, 22px);
     }
 
-    .artist-social-icons a img {
-        width: 36px;
-        height: 36px;
+    .artist-social-icons a {
+        min-width: 44px;
     }
 
     .description-section {
-        font-size: 18px;
-        line-height: 1.8;
-        margin-bottom: 30px;
-    }
-
-    .artist-videos {
-        margin-bottom: 15px;
-        gap: 15px;
-    }
-
-    .artist-videos__header {
-        font-size: 36px;
-        margin: 0 0 0px 0;
-    }
-
-    .yt-embed iframe {
-        width: 100%;
-        height: auto;
-        aspect-ratio: 16 / 9;
-        display: block;
-        max-width: 100%;
-        min-width: 0px;
+        line-height: 1.6;
     }
 
     .yt-embed {
         flex-basis: 100%;
     }
 
-
     .related-merch-section {
-        padding: 0 5px;
-    }
-
-    .related-merch-content {
-        position: relative;
-        max-width: 95%;
-        margin: 0 auto;
-    }
-
-    .rainbow-container-top img {
-        height: 10px;
-    }
-
-    .rainbow-container-bottom img {
-        height: 10px;
+        margin-bottom: 12px;
     }
 
     .store-section {
-        padding: 0 13px;
+        padding-block: 10px;
     }
-  
-    .store-heading {
-        font-size: 32px;
-    }
-  
+
     .store-grid {
-        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-        gap: 2.5vw;
-        padding: 0;
+        --card-gap: 12px;
+        gap: var(--card-gap);
+    }
+
+    .merch-link {
+        flex-basis: max(30%, 156px);
     }
 
     .merch-block {
-      max-width: 200px;
-      border: 2px solid #0B1215;
+        max-width: 200px;
+        border-width: 2px;
     }
 
     .merch-block-product-image {
         transform: scale(1.08);
     }
-  
+
+    .merch-block:hover {
+        transform: none;
+    }
+
     .merch-block:hover .default-image {
         opacity: 1;
     }
-  
+
     .merch-block:hover .hover-image {
         opacity: 0;
     }
-  
-    .merch-block .default-image {
-        opacity: 1;
-        transition: opacity 0.35s ease-in-out;
-    }
-  
-    .merch-block .hover-image {
-        opacity: 0;
-        transition: opacity 0.35s ease-in-out;
-    }
-  
+
     .merch-block.scrolled .default-image {
         opacity: 0;
     }
-  
+
     .merch-block.scrolled .hover-image {
         opacity: 1;
     }
-  
-    .merch-block-names-container {
-        padding: 2px 4px 0 4px;
-        border-right: 2px solid #0B1215;
-    }
+}
 
-    .merch-block-details-container {
-        border-top: 2px solid #0B1215;
-    }
-    
-    .merch-block-artist-name {
-        font-size: clamp(12px, 1vw, 14px);
-        margin-bottom: 0px;
-    }
-    
-    .merch-block-product-name {
-        font-size: clamp(8px, 0.8vw, 9px);
-    }
-  
-    .merch-block-price {
-        font-size: clamp(8px, 90%, 16px);
+/* Keep an unpaired card the same width as the two above it. */
+@media (min-width: 360px) and (max-width: 600px) {
+    .merch-link:not(:only-child) {
+        flex: 0 0 calc((100% - var(--card-gap)) / 2);
     }
 }

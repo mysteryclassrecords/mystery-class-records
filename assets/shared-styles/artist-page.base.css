@@ -1,76 +1,81 @@
-.artist-section {
-  background-color: #0b1215;
-  width: 100vw;
-  height: auto;
-  overflow: hidden;
-  flex-direction: column;
-  max-width: 1500px;
+/* Artist profile */
+.artist-section,
+.related-merch-section {
+  --section-space: clamp(32px, 4vw, 56px);
+  --item-gap: clamp(16px, 1.8vw, 24px);
+  width: 90%;
+  max-width: 1120px;
   margin: 0 auto;
-  padding: 60px 60px 0px;
-  gap: 0;
+}
+
+.artist-section {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1fr);
+  grid-template-areas:
+    "heading photo"
+    "listen  photo"
+    "bio     bio"
+    "videos  videos";
+  column-gap: 5%;
+  padding-block: var(--section-space);
+}
+
+.artist-heading {
+  grid-area: heading;
+  align-self: end;
 }
 
 .artist-name {
   font-family: "ringold-sans", sans-serif;
-  font-size: 80px;
+  font-size: min(6vw, 76px);
   font-weight: 400;
-  color: #F3F4F6;
   line-height: 1;
-  transition: font-size 0.3s ease;
   text-transform: uppercase;
+  text-wrap: balance;
 }
 
 .artist-location {
   font-family: "coolvetica", sans-serif;
   font-weight: 400;
   font-style: italic;
-  font-size: 36px;
-  color: #F3F4F6;
-  transition: font-size 0.3s ease;
-  margin-bottom: 40px;
+  font-size: clamp(20px, 2.2vw, 28px);
+  line-height: 1.2;
+  margin-top: 4px;
   text-transform: uppercase;
 }
 
+/* Place the photo and listening controls independently in the profile grid. */
 .artist-media {
-  max-width: 1050px;
-  margin: 0 auto 60px;
+  display: contents;
 }
 
-.artist-image.is-landscape {
+.artist-image {
+  grid-area: photo;
+  align-self: center;
   display: block;
   width: 100%;
   height: auto;
-  margin: 0 auto;  
-  max-height: 600px;
-  object-fit: contain;
-}
-
-.artist-image.is-square {
-  display: block;
-  width: 100%;
-  height: auto;
-  max-width: 650px;
-  max-height: 650px;
-  aspect-ratio: 1 / 1;
-  object-fit: cover;
-  margin: 0 auto;
 }
 
 .artist-bar {
+  grid-area: listen;
+  align-self: start;
   display: flex;
-  align-items: center;
-  gap: 35px;
-  margin: 40px 0 0 0;
-  width: 100%;
+  flex-direction: column;
+  gap: 20px;
 }
 
+.artist-bar:has(> *) {
+  margin-top: clamp(24px, 3vw, 36px);
+}
+
+/* Music player */
 .mcr-player {
   display: flex;
   align-items: center;
   width: 100%;
-  padding: 10px 12px 10px 12px;
+  padding: 8px 8px 8px 4px;
   background: #fff;
-  flex: 1 1 0%;
   min-width: 0;
   gap: 4px;
   border: 1px solid white;
@@ -111,30 +116,23 @@
 .mcr-player.is-playing .icon--play { display: none; }
 .mcr-player.is-playing .icon--pause { display: inline-flex; }
 
-/* .mcr-player.is-playing {
-  border: 1px solid transparent;
-  border-image: linear-gradient(90deg, #ff3b3b, #ffd33b, #3bff65, #3bd7ff, #3b5bff, #a93bff) 1;
-} */
-
 .mcr-player__meta {
   flex: 1;
-  gap: 400px;
   min-width: 0;
 }
 
 .mcr-player__row {
   display: grid;
   grid-template-columns: max-content 1fr;
-  column-gap: 0px;
   align-items: center;
   width: 100%;
   min-width: 0;
 }
 
-.mcr-player__label {  
+.mcr-player__label {
   font-family: "coolvetica", sans-serif;
-  font-size: 36px;
-  font-weight: 800;
+  font-size: 28px;
+  font-weight: 700;
   color: #0B1215;
   line-height: 1;
   display: inline-block;
@@ -144,53 +142,29 @@
   border: 0;
   padding: 0;
   margin: 0;
-  display: inline-block;
-  transform-origin: center;
-  transition: transform 0.2s ease;
   cursor: pointer;
   transition: font-size 0.3s ease;
-}
-
-.mcr-player:not(.is-playing) .mcr-player__label {
-  cursor: pointer;
 }
 
 .mcr-player__track {
   text-align: center;
   font-family: "articulat-cf", sans-serif;
   font-weight: 500;
-  font-size: 24px;
+  font-size: 18px;
   color: #0B1215;
   line-height: 1.2;
   display: flex;
   white-space: nowrap;
   overflow: hidden;
-  transform: translateY(4px);
+  transform: translateY(2px);
   transition: font-size 0.3s ease;
   min-width: 0;
-  margin: 0 11px 0 24px;
+  margin: 0 10px 0 18px;
 }
 
 .mcr-player__track > span {
   flex: none;
   margin-inline: auto;
-}
-
-.mcr-player__track.is-scrolling {
-  --repeat-gap: 2em;
-  --fade-width: 0.5em;
-  gap: var(--repeat-gap);
-  mask-image: linear-gradient(to right,
-    transparent, black var(--fade-width), black calc(100% - var(--fade-width)), transparent);
-}
-
-.mcr-player__track.is-scrolling > span {
-  animation: track-scroll var(--scroll-duration) linear infinite;
-}
-
-@keyframes track-scroll {
-  from { transform: translateX(var(--fade-width)); }
-  to { transform: translateX(calc(var(--fade-width) - 100% - var(--repeat-gap))); }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -207,72 +181,62 @@
 .artist-social-icons {
   display: flex;
   align-items: center;
-  gap: 25px;
-  margin: 0;
-  transition: gap 0.3s ease;
-  flex: 0 0 auto;
+  gap: 22px;
 }
 
 .artist-social-icons a {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  min-height: 44px;
 }
 
 .artist-social-icons img {
-  width: 38px;
+  width: 34px;
   height: auto;
   display: block;
   transition: transform 0.2s ease;
 }
 
 .artist-social-icons a:hover img {
-  transform: scale(1.2); 
+  transform: scale(1.15);
 }
 
+/* Bio and videos */
 .description-section {
-  background-color: #0B1215;
-  color: #f3f4f6;
+  grid-area: bio;
+  margin-top: var(--section-space);
   font-family: "articulat-cf", sans-serif;
   font-weight: 500;
-  font-style: normal;
-  font-size: 28px;
-  margin-bottom: 50px;
-  text-align: left;
-  height: auto;
-  line-height: 1.5;
-  transition: font-size 0.3s ease;
+  font-size: clamp(18px, 1.9vw, 23px);
+  line-height: 1.55;
+  text-wrap: pretty;
 }
 
-.description-section p {
-  max-width: 1600px;
-  margin: 0 auto;
+.description-section p + p {
+  margin-top: 0.9em;
 }
 
 .artist-videos {
-  background-color: #0b1215;
-  height: auto;
-  overflow: hidden;
-  max-width: 1500px;
-  margin: 0 auto 40px;
-  padding: 0;
+  grid-area: videos;
+  margin-top: var(--section-space);
   display: flex;
   flex-wrap: wrap;
-  gap: 20px;
-  align-items: start;
+  gap: var(--item-gap);
+}
+
+.artist-videos__header,
+.store-heading {
+  font-family: "ringold-sans", sans-serif;
+  font-size: clamp(34px, 4vw, 50px);
+  font-weight: 400;
+  line-height: 1;
+  text-transform: uppercase;
 }
 
 .artist-videos__header {
-  font-family: "ringold-sans", sans-serif;
-  font-size: 64px;
-  font-weight: 400;
-  color: #F3F4F6;
-  line-height: 1;
-  transition: font-size 0.3s ease;
-  text-transform: uppercase;
   display: none;
   flex-basis: 100%;
-  margin: 0;
 }
 
 .yt-embed {
@@ -285,89 +249,50 @@
   height: auto;
   aspect-ratio: 16 / 9;
   display: block;
-  max-width: 100%;
-  min-width: 10px;
 }
 
+/* Related merchandise */
 .related-merch-section {
-  background-color: #0B1215;
-  overflow: hidden;
-  padding: 0 40px;
-  margin: 0 auto;
-  max-width: 1500px;
+  margin-bottom: var(--section-space);
 }
 
-.related-merch-content {
-  position: relative;
-  margin: 0 auto 60px;
-}
-
-.rainbow-container-top img {
-  width: 100%;
-  height: 30px;
-  display: block;
-  margin: 0;
-  z-index: 10;
-}
-
+.rainbow-container-top img,
 .rainbow-container-bottom img {
   width: 100%;
-  height: 30px;
+  height: clamp(14px, 2vw, 26px);
   display: block;
-  margin: 10px 0 0 0;
-  z-index: 10;
 }
 
 .store-section {
-  width: 100%;
-  background-color: #0B1215;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  padding: 0 20px;
-  position: relative;
-  gap: 10px;
-  margin: 0px auto;
-  max-width: 1500px;
+  padding-block: 16px;
 }
 
 .store-heading {
-  font-family: "ringold-sans", sans-serif;
-  font-size: 60px;
-  font-weight: 400;
-  color: #F3F4F6;
-  margin: 0px 0 0 0;
-  align-self: flex-start;
-  transition: font-size 0.3s ease;
+  text-align: center;
 }
 
 .store-grid {
-  display: grid;
-  gap: 2vw;
-  width: 100%;
-  grid-template-columns: repeat(auto-fit, minmax(275px, 1fr));
+  display: flex;
+  flex-wrap: wrap;
   justify-content: center;
-  padding: 0;
+  gap: var(--item-gap);
+  margin-top: var(--item-gap);
 }
 
 .merch-link {
-  display: block;
-}
-
-.merch-link:hover {
-  cursor: pointer;
+  flex: 1 1 30%;
+  min-width: 0;
+  max-width: 380px;
 }
 
 .merch-block {
-  background-color: #F3F4F6; 
+  background-color: #F3F4F6;
   width: 100%;
   aspect-ratio: 1;
   display: flex;
   flex-direction: column;
   position: relative;
   font-size: 133%;
-  transition: transform 0.3s ease;
   border: 4px solid #0B1215;
   transition: transform 0.3s ease;
   text-transform: uppercase;
@@ -376,7 +301,7 @@
 }
 
 .merch-block:hover {
-  transform: scale(1.05);
+  transform: scale(1.03);
 }
 
 .merch-block-image-container {
@@ -412,64 +337,4 @@
 
 .merch-block:hover .hover-image {
   opacity: 1;
-}
-
-.merch-block-details-container {
-  display: flex;
-  justify-content: space-between;
-  align-items: stretch;
-  height: 20%;
-  border-top: 4px solid #0B1215;
-  transition: font-size 0.3s ease;
-}
-
-.merch-block-names-container {
-  flex: 3;
-  display: flex;
-  gap: 0;
-  flex-direction: column;
-  justify-content: flex-start;
-  align-items: flex-start;
-  padding: 4px 8px 0 8px;
-  border-right: 4px solid #0B1215;
-  position: relative;
-  overflow: hidden;
-}
-
-.merch-block-artist-name {
-  font-family: "coolvetica", sans-serif;
-  font-weight: bold;
-  font-size: clamp(18px, 1vw, 20px);
-  color: #0B1215;
-  max-width: 100%;
-  overflow: hidden;
-  white-space: nowrap;
-  text-overflow: ellipsis;
-  margin-bottom: 4px;
-}
-
-.merch-block-product-name {
-  font-family: "articulat-cf", sans-serif;
-  font-weight: 500;
-  font-size: clamp(14px, 0.8vw, 18px);
-  color: #0B1215;
-  max-width: 100%;
-  overflow: hidden;
-  white-space: nowrap;
-  text-overflow: ellipsis;
-}
-
-.merch-block-price-container {
-  flex: 1;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  text-align: center;
-}
-
-.merch-block-price {
-  font-family: "ringold-sans", sans-serif;
-  font-weight: 400;
-  font-size: 40px;
-  color: #0B1215;
 }

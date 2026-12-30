@@ -14,3 +14,122 @@ body {
 .uppercase {
   text-transform: uppercase;
 }
+
+/* Size all three labels from the card width, keeping the bottom fifth fixed. */
+.merch-block-details-container {
+  container-type: inline-size;
+  display: flex;
+  min-height: 0;
+  flex: 0 0 20%;
+  border-top: 4px solid #0B1215;
+}
+
+.merch-block-names-container {
+  flex: 3;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.85cqi;
+  padding-top: 0.5cqi;
+  padding-inline: 8px;
+  border-right: 4px solid #0B1215;
+}
+
+.merch-block-artist-name,
+.merch-block-product-name,
+.merch-block-price {
+  width: 100%;
+  color: #0B1215;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  line-height: 1.08;
+}
+
+.merch-block-artist-name {
+  font-family: "coolvetica", sans-serif;
+  font-weight: 700;
+  font-size: clamp(12px, 5px + 5cqi, 26px);
+}
+
+.merch-block-product-name {
+  font-family: "articulat-cf", sans-serif;
+  font-weight: 500;
+  font-size: clamp(10px, 6px + 3cqi, 18px);
+}
+
+.merch-block-price-container {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.merch-block-price {
+  max-width: calc(100% - 4px);
+  font-family: "ringold-sans", sans-serif;
+  font-weight: 400;
+  font-size: clamp(16px, 12cqi, 40px);
+  line-height: 1.2;
+  /* Center Ringold's raised numerals and leave room for the dollar sign. */
+  transform: translateY(0.12em);
+}
+
+@media (max-width: 1280px) {
+  .merch-block-details-container {
+    border-top-width: 3px;
+  }
+
+  .merch-block-names-container {
+    border-right-width: 3px;
+    padding-inline: 6px;
+  }
+
+  .related-merch-section .merch-block-names-container {
+    padding-inline: 4px;
+  }
+}
+
+@media (max-width: 768px) {
+  .merch-block-details-container {
+    border-top-width: 2px;
+  }
+
+  .merch-block-names-container {
+    border-right-width: 2px;
+    padding-inline: 4px;
+  }
+}
+
+/* The player and active merchandise labels use the same seamless loop. */
+.mcr-player__track.is-scrolling,
+.merch-block .is-scrolling {
+  --repeat-gap: 2em;
+  --fade-width: 0.5em;
+  display: flex;
+  gap: var(--repeat-gap);
+  mask-image: linear-gradient(to right,
+    transparent, black var(--fade-width), black calc(100% - var(--fade-width)), transparent);
+}
+
+.mcr-player__track.is-scrolling > span,
+.merch-block .is-scrolling > span {
+  flex: none;
+  animation: track-scroll var(--scroll-duration) linear infinite;
+}
+
+@media (max-width: 768px) {
+  .mcr-player__track.is-scrolling > span,
+  .merch-block .is-scrolling > span {
+    /* Stretch the 36px/s desktop loop to 24px/s. */
+    animation-duration: calc(var(--scroll-duration) * 1.5);
+  }
+}
+
+@keyframes track-scroll {
+  from { transform: translateX(var(--fade-width)); }
+  to { transform: translateX(calc(var(--fade-width) - 100% - var(--repeat-gap))); }
+}
